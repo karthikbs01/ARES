@@ -27,14 +27,14 @@ export const Frame = ({chapter, title, scene, children, caption, size = 100}) =>
 
 const Photo = ({id}) => <Img className="photo" src={staticFile(id + '.png')}/>;
 
-const Mask = ({id, plane, paint, opacity = 1, outline = false}) => {
+const Mask = ({id, plane, paint, opacity = 1, outline = 0}) => {
   const url = staticFile(id + '-' + plane + '.png');
-  // Subtract the intersection of four shifted copies for a thin, hollow contour at any zoom.
+  // Outline outside the mask so even a sample next to the boundary stays inside.
   const image = 'url("' + url + '")';
   const contour = outline ? {
-    maskImage:Array(5).fill(image).join(','),
-    maskPosition:'0 0, 2px 0, -2px 0, 0 2px, 0 -2px',
-    maskComposite:'subtract, intersect, intersect, intersect, add',
+    maskImage:Array(6).fill(image).join(','),
+    maskPosition:`0 0, 0 0, ${outline}px 0, -${outline}px 0, 0 ${outline}px, 0 -${outline}px`,
+    maskComposite:'exclude, add, add, add, add, add',
   } : {maskImage:image};
   return <>
     <Img src={url} style={{position:'absolute', opacity:0}}/>
@@ -43,7 +43,9 @@ const Mask = ({id, plane, paint, opacity = 1, outline = false}) => {
   </>;
 };
 
-export const Scan = ({id, split}) => <div className="source" style={{top:-20}}>
+// Crop the unlabelled final column without filling any gaps in the expert mask.
+const scanWidth = 1080 * 256 / 255;
+export const Scan = ({id, split}) => <div className="source" style={{top:-20,width:scanWidth,height:scanWidth}}>
   <Photo id={id}/>
   <AbsoluteFill style={{clipPath:`inset(0 0 0 ${split}%)`}}>
     {Object.entries(palette).map(([plane,paint]) =>
@@ -52,7 +54,7 @@ export const Scan = ({id, split}) => <div className="source" style={{top:-20}}>
   </AbsoluteFill>
   <div className="scan" style={{left:split+'%'}}/>
   <svg width="1080" height="665" style={{position:'absolute',left:0,top:0}}>
-    <g transform={`translate(${(layers[id].callout.x+.5)*1080/256} ${(layers[id].callout.y+.5)*1080/256})`}>
+    <g transform={`translate(${(layers[id].callout.x+.5)*scanWidth/256} ${(layers[id].callout.y+.5)*scanWidth/256})`}>
       <path d="M0 0V-158" stroke="white" strokeWidth="4"/>
       <circle r="12" stroke="#10151b" strokeWidth="4" fill="white"/>
     </g>
@@ -66,7 +68,7 @@ export const Scanner = () => <Frame chapter="Terrain scan" scene="scene_01"
     <div key={label}><i style={{background:color,border:label === 'rock' ? '3px solid white' : 'none'}}/>
       {label === 'rock' ? 'Large rock' : label}</div>)}</div>}>
   <Scan id="scene_01" split={44}/>
-  <div className="sides"><span>Rover photo</span><span>AI prediction (min1 area)</span></div>
+  <div className="sides"><span>Rover photo</span><span>AI · labelled area</span></div>
 </Frame>;
 
 // Use the same sRGB ramp for the native confidence plane and the scale.
@@ -82,6 +84,8 @@ const ConfidenceScale = () => <div className="scale">
 export const Heatmap = ({id}) => {
   const zoom = 6;
   const offsetX = -190;
+  // Keep the first-row coverage boundary above the displayed crop.
+  const offsetY = -2 * zoom;
   return <>
     <svg width="0" height="0" style={{position:'absolute'}}>
       <filter id="blue" colorInterpolationFilters="sRGB">
@@ -92,15 +96,15 @@ export const Heatmap = ({id}) => {
         </feComponentTransfer>
       </filter>
     </svg>
-    <div className="source" style={{left:offsetX,top:0,width:256*zoom,height:256*zoom}}>
+    <div className="source" style={{left:offsetX,top:offsetY,width:256*zoom,height:256*zoom}}>
       <Photo id={id}/>
       <Img src={staticFile(id+'-conf.png')} style={{position:'absolute',inset:0,
         width:'100%',filter:'url(#blue)',opacity:.58,imageRendering:'pixelated'}}/>
-      <Mask id={id} plane="mistake" paint="white" outline/>
+      <Mask id={id} plane="mistake" paint="white" outline={4}/>
     </div>
     <svg width="1080" height="670" style={{position:'absolute'}}>
       {layers[id].samples.map(({x,y,byte},i) => {
-        const cx = offsetX+(x+.5)*zoom, cy = (y+.5)*zoom;
+        const cx = offsetX+(x+.5)*zoom, cy = offsetY+(y+.5)*zoom;
         const anchor = i ? 872 : 204;
         return <g key={x}>
           <path d={`M${cx} ${cy}L${anchor} 420V450`} stroke="#091421" fill="none" strokeWidth="4"/>
@@ -122,14 +126,15 @@ export const Confidence = () => <Frame chapter="Model confidence" scene="scene_0
   <Heatmap id="scene_00"/>
 </Frame>;
 
-export const MissedRock = ({id, label, color}) => {
+export const MissedRock = ({id, label, color, fill}) => {
   const {x,y,width,height} = layers[id].crop;
   const scale = 536/width;
   return <div className="comparison">
     <div className="crop" style={{height:height*scale}}>
       <div className="source" style={{left:-x*scale,top:-y*scale,width:256*scale,height:256*scale}}>
         <Photo id={id}/>
-        <Mask id={id} plane="focus" paint={color} outline/>
+        <Mask id={id} plane="focus" paint={fill} opacity={.21}/>
+        <Mask id={id} plane="focus" paint={color} outline={2}/>
       </div>
     </div>
     <div className="comparisonLabel">{label}</div>
@@ -141,7 +146,7 @@ export const Failure = () => <Frame chapter="Missed detection" scene="scene_04"
   caption={<div className="stat"><strong>{number(layers.scene_04.errors)}</strong>
     <p>large-rock pixels classified as bedrock<br/><small>Full scene · Expert labels (min1)</small></p></div>}>
   <div className="pair">
-    <MissedRock id="scene_04" color="white" label="Expert: large rock"/>
-    <MissedRock id="scene_04" color="#a5dcff" label="ARES: bedrock"/>
+    <MissedRock id="scene_04" color="white" fill={palette.rock} label="Expert: large rock"/>
+    <MissedRock id="scene_04" color="#a5dcff" fill={palette.bedrock} label="ARES: bedrock"/>
   </div>
 </Frame>;
