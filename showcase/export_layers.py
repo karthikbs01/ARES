@@ -68,13 +68,18 @@ def export():
             (PUBLIC / f"{sid}.png").write_bytes(photo)
             info = data[sid] = dict(tag=scene["tag"], image=scene["image"], labelled=scene["labelled"])
             if i == 1:
-                require(scene["tag"] == "false_alarm" and valid.all(), sid)
+                # The two navigation masks are empty here. Min1 coverage excludes the sky.
+                require(scene["tag"] == "false_alarm" and not labelled[:46].any(), sid)
                 for k, name in enumerate(("soil", "bedrock", "sand")):
-                    mask(f"{sid}-{name}.png", pred == k)
-                rock_layers(sid, pred == 3)
+                    mask(f"{sid}-{name}.png", labelled & (pred == k))
+                confirmed = false & (truth == 1)
+                require(confirmed.sum() == 11797 and confirmed[72:94, 167:190].all(), sid)
+                rock_layers(sid, confirmed)
+                info["callout"] = dict(x=178, y=83)
             elif i == 0:
                 wrong = false & (truth == 1)
                 require(scene["tag"] == "false_alarm" and wrong.sum() == 11948 and valid.all(), sid)
+                mask(f"{sid}-mistake.png", wrong)
                 info.update(errors=int(wrong.sum()), above90=int((wrong & (conf >= 230)).sum()))
                 require(info["above90"] == 10858, sid)
                 (PUBLIC / f"{sid}-conf.png").write_bytes(z.read(f"{sid}/conf.png"))
@@ -87,6 +92,16 @@ def export():
                 wrong = missed & (pred == 1)
                 require(scene["tag"] == "missed_rock" and wrong.sum() == 2865, sid)
                 info["errors"] = int(wrong.sum())
+                # Shared crop in mask coordinates. Both outlines trace the same labelled pixels.
+                x, y, width, height = 69, 14, 112, 112
+                crop = np.s_[y:y+height, x:x+width]
+                require(valid[crop].all() and (pred[crop] == 1).all() and wrong[crop].any(), sid)
+                info["crop"] = dict(x=x, y=y, width=width, height=height)
+                # Isolate the central rock without tracing unrelated fragments near the crop edges.
+                focus = np.zeros_like(wrong)
+                focus[55:90, 74:175] = wrong[55:90, 74:175]
+                require(focus[60:83, 78:171].sum() == focus.sum() > 0, sid)
+                mask(f"{sid}-focus.png", focus)
                 rock_layers(sid, wrong)
     (HERE / "src/layers.json").write_text(json.dumps(data, indent=2) + "\n", encoding="utf8")
     print(json.dumps(data, indent=2))

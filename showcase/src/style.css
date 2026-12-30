@@ -5,8 +5,8 @@
   color:#f6f6f5;
   font:500 36px 'Space Grotesk Variable',sans-serif;
 }
-header, footer, .sides, .hatchLabel, .ticks {
-  font:500 28px 'IBM Plex Mono',monospace;
+header, footer, .sides, .ticks {
+  font:500 32px 'IBM Plex Mono',monospace;
   text-transform:uppercase;
   letter-spacing:.055em;
   position:absolute;
@@ -33,26 +33,34 @@ h1 {
 .source {position:absolute;width:1080px;height:1080px;left:0}
 .photo {width:100%;height:100%;filter:brightness(1.88) contrast(1.05)}
 .scan {position:absolute;top:0;bottom:0;width:4px;background:white;box-shadow:0 0 18px 3px #fff9}
-.sides,.hatchLabel {
+.callout {
+  position:absolute;left:518px;top:70px;width:470px;height:127px;
+  background:#090b0ff2;color:white;text-align:center;
+  display:flex;flex-direction:column;justify-content:center;
+  font-size:40px;line-height:1.1;letter-spacing:-.025em;font-weight:600;
+}
+.sides {
   bottom:0;height:160px;align-items:flex-end;padding-bottom:36px;
   background:linear-gradient(transparent,#04060ad9);
-  padding-inline:80px;
+  padding-inline:72px;letter-spacing:.01em;
   left:0;right:0;
 }
 .caption {position:absolute;top:1062px;height:146px;left:80px;right:80px;display:flex;align-items:center}
 .key,.key div,.stat {display:flex;align-items:center}
 .key {width:100%;justify-content:space-between;font-size:35px;text-transform:capitalize}
 .key div {gap:15px}
-.key i,.hatchLabel i {display:block;width:28px;height:28px}
-footer {border-top:2px solid #484b50;top:1208px;padding-top:26px;color:#b5bbc2;font-size:23px;letter-spacing:.026em}
+.key i {display:block;width:28px;height:28px}
+footer {border-top:2px solid #484b50;top:1208px;padding-top:26px;color:#c4c9cf;font-family:'Space Grotesk Variable',sans-serif;letter-spacing:-.025em;text-transform:none}
 p {font-size:39px;line-height:1.22;letter-spacing:-.03em;margin:0}
-small {font-size:31px;color:#c3c8cc}
+small {font-size:32px;color:#c3c8cc}
 .stat {gap:36px}
 .stat strong {font-size:93px;color:var(--accent);letter-spacing:-.04em}
 .stat p {font-size:37px}
-.hatchLabel {justify-content:flex-start;gap:18px}
-.hatchLabel i {background:repeating-linear-gradient(135deg,white 0 3px,transparent 3px 8px);border:2px solid white;margin-bottom:5px}
+.pair {display:flex;gap:8px}
+.comparison {width:536px}
+.crop {position:relative;overflow:hidden}
+.comparisonLabel {text-align:center;padding-block:25px;font-size:44px;font-weight:600;letter-spacing:-.032em;border-bottom:2px solid #484b50}
 .scale {position:absolute;bottom:0;width:100%;height:94px;background:#091421}
 .ramp {height:18px;position:absolute;top:0;width:100%}
-.ticks {font-size:26px;top:36px;left:24px;right:24px}
+.ticks {top:36px;left:32px;right:32px}
 .ticks span:nth-child(2) {position:absolute;left:50%;transform:translateX(-50%)}

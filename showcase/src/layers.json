@@ -21,12 +21,22 @@
   "scene_01": {
     "tag": "false_alarm",
     "image": "NLB_492664901EDR_F0490294NCAM00295M1.JPG",
-    "labelled": 33821
+    "labelled": 33821,
+    "callout": {
+      "x": 178,
+      "y": 83
+    }
   },
   "scene_04": {
     "tag": "missed_rock",
     "image": "NLB_512555645EDR_F0532644NCAM00354M1.JPG",
     "labelled": 30094,
-    "errors": 2865
+    "errors": 2865,
+    "crop": {
+      "x": 69,
+      "y": 14,
+      "width": 112,
+      "height": 112
+    }
   }
 }
