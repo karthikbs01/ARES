@@ -4,7 +4,7 @@
 
 **[Watch or download the 15-second scanner preview](showcase/previews/ARES_P2_Scanner.mp4)** · [Start here](START_HERE.md) · [Film plan](plan.md) · [Collaboration rules](AGENTS.md)
 
-P1 is approved. P2 is rendered and **awaiting user approval**. P3–P7 have not started. The preview is silent and covers seconds 05–20 of the planned 60-second film.
+P1 is approved. The revised P2 preview is **awaiting user approval**. It is silent and covers seconds 05–20 of the planned film, with 11 seconds of scanning and four seconds of terrain composition. P3–P7 have not started. [Previous P2 preview](showcase/previews/ARES_P2_Scanner_v1.mp4)
 
 | Terrain scanner | Confidence | Missed rock |
 |---|---|---|

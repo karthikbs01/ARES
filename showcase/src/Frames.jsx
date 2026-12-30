@@ -51,7 +51,7 @@ export const Terrain = ({id, focus = 0}) => <>
   {layers[id].shares?.rock !== 0 && <Mask id={id} plane="edge" paint="white"/>}
 </>;
 
-// Crop the unlabelled final column without filling any gaps in the expert mask.
+// Crop the last column, which is unlabelled beside the notch but has bedrock labels elsewhere.
 const scanWidth = 1080 * 256 / 255;
 export const Scan = ({id, split, focus, note, glow}) => <div className="source" style={{top:-20,width:scanWidth,height:scanWidth}}>
   <Photo id={id}/>
@@ -71,8 +71,13 @@ export const Scan = ({id, split, focus, note, glow}) => <div className="source" 
   </div>
 </div>;
 
-export const Scanner = ({split=44, focus=0, note=1, glow=0, zoom=1, intro=1}) => <Frame chapter="Terrain scan" scene="scene_01" tagOpacity={note}
-  title={<>Can AI tell bedrock<br/>from a <em>boulder?</em></>}
+export const Scanner = ({split=44, focus=0, note=1, glow=0, zoom=1, intro=1, headline=0}) => <Frame chapter="Terrain scan" scene="scene_01" tagOpacity={note}
+  title={<>
+    <span style={{opacity:Math.max(0,1-2*headline)}}>Can AI tell bedrock<br/>from a <em>boulder?</em></span>
+    {headline > .5 && <span style={{position:'absolute',inset:0,opacity:2*headline-1}}>
+      ARES called it<br/><em>large rock.</em>
+    </span>}
+  </>}
   caption={<div className="key">{Object.entries(palette).map(([label, color],i) =>
     <div key={label} style={{opacity:Math.min(1,Math.max(0,2*intro-i/3)) * (label==='rock' ? 1 : 1-.65*focus),
       transform:`translateY(${Math.max(0,1+i/3-2*intro)*22}px)`}}>

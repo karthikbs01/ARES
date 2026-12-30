@@ -3,7 +3,7 @@
 **P1 approved. P2 rendered and awaiting user approval. Stop before P3.** Repository maintenance and review do not authorize animation work.
 
 1. Read [AGENTS.md](AGENTS.md) and [plan.md](plan.md) for scope, rendering rules and decisions.
-2. Watch the [P2 scanner clip](showcase/previews/ARES_P2_Scanner.mp4). It is a silent 15-second preview. The first 12 seconds show the scan and confirmed bedrock false alarm. The last three show the predicted shares of a second scene.
+2. Watch the [revised P2 scanner clip](showcase/previews/ARES_P2_Scanner.mp4). It is a silent 15-second preview awaiting approval. The first 11 seconds show the scan, headline transition and aligned push-in on the confirmed bedrock false alarm. The final four seconds show fixed predicted percentages and animated bars. The caption identifies zero large-rock pixels as the model prediction. The [previous clip](showcase/previews/ARES_P2_Scanner_v1.mp4) is preserved.
 3. Compare the [scanner](showcase/previews/Scanner.png), [confidence](showcase/previews/Confidence.png) and [failure](showcase/previews/Failure.png) stills. The latter two have no animation yet.
 4. For setup and verification, use the [README](README.md). For experimental history, read the [project log](docs/ARES_project_log.md). Its website roadmap is historical.
 

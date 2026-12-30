@@ -11,19 +11,20 @@ const ease = (time, start, end) => interpolate(time, [start, end], [0, 1], {
 const Sweep = () => {
   const {fps} = useVideoConfig();
   const t = useCurrentFrame() / fps;
-  const pass = interpolate(t, [1, 4.8], [104, -4], {
+  const pass = interpolate(t, [.65, 4.35], [104, -4], {
     easing:Easing.bezier(.32, 0, .68, 1),
     extrapolateLeft:'clamp', extrapolateRight:'clamp',
   });
   // Return to the approved split before identifying the confirmed false alarm.
-  return <AbsoluteFill style={{opacity:1-ease(t,11.77,12)}}>
+  return <AbsoluteFill style={{opacity:1-ease(t,10.8,11)}}>
     <Scanner
-      intro={ease(t,.12,1.42)}
-      zoom={1.04-.04*ease(t,0,6)}
-      split={pass+48*ease(t,6.25,7.95)}
-      glow={ease(t,1,1.45)-ease(t,4.35,4.8)}
-      focus={ease(t,5,5.75)-ease(t,7.05,7.95)}
-      note={ease(t,8,9.2)}
+      intro={ease(t,.1,1.2)}
+      zoom={1.04-.04*ease(t,0,5.6)+.025*ease(t,8.1,11)}
+      split={pass+48*ease(t,5.65,7.2)}
+      glow={ease(t,.65,1.05)-ease(t,3.95,4.35)}
+      focus={ease(t,4.45,5.15)-ease(t,6.45,7.2)}
+      note={ease(t,7.25,8.25)}
+      headline={ease(t,7.5,8.15)}
     />
   </AbsoluteFill>;
 };
@@ -37,7 +38,8 @@ const Breakdown = () => {
   return <AbsoluteFill style={{opacity:ease(t,-.05,.18)}}>
     <Frame chapter="Terrain mix" scene={id}
       title={<>ARES predicted<br/>mostly <em>bedrock.</em></>}
-      caption={<p>Shares of {valid.toLocaleString('en-US')} unmasked image pixels</p>}>
+      caption={<p>Model predictions across {valid.toLocaleString('en-US')} unmasked pixels<br/>
+        <small>ARES predicted zero large-rock pixels.</small></p>}>
       <div className="mixPhoto">
         <Photo id={id}/>
         <AbsoluteFill style={{clipPath:`inset(0 0 ${100-reveal*100}% 0)`}}>
@@ -50,7 +52,7 @@ const Breakdown = () => {
           return <div key={name}>
             <div className="shareText">
               <span>{name === 'rock' ? 'Large rock' : name}</span>
-              <span>{amount.toFixed(1)}%</span>
+              <span>{percent.toFixed(1)}%</span>
             </div>
             <div className="track"><div style={{background:palette[name],width:amount+'%'}}/></div>
           </div>;
@@ -63,7 +65,7 @@ const Breakdown = () => {
 export const ScannerPreview = () => {
   const {fps} = useVideoConfig();
   return <AbsoluteFill style={{background:'#090b0f'}}>
-    <Sequence name="Scan and isolate large rock" durationInFrames={12*fps}><Sweep/></Sequence>
-    <Sequence name="Predicted terrain shares" from={12*fps}><Breakdown/></Sequence>
+    <Sequence name="Scan and isolate large rock" durationInFrames={11*fps}><Sweep/></Sequence>
+    <Sequence name="Predicted terrain shares" from={11*fps}><Breakdown/></Sequence>
   </AbsoluteFill>;
 };

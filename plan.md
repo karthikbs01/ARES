@@ -24,8 +24,8 @@ Use the existing 16-scene export and locked M2 results. Keep the website, A* pla
 | Time | Sequence | Picture and motion | What the viewer learns |
 |---|---|---|---|
 | 00–05 s | Introduction | Open on a grayscale Curiosity photo. Ask “Can AI tell bedrock from a boulder?” Introduce ARES with restrained typography. | The challenge is distinguishing two visually similar classes. |
-| 05–17 s | AI Vision Scanner | Sweep a white edge across `scene_01`, isolate predicted large rock, then return to the split view for the bedrock false-alarm callout. | ARES can mistake bedrock for a large rock. |
-| 17–20 s | Terrain composition | Switch to `scene_06`. Animate class shares with compact bars and counters. | Shares refer to unmasked image pixels. |
+| 05–16 s | AI Vision Scanner | Sweep a white edge across `scene_01`, isolate predicted large rock, then return to the split view. Advance the headline as the false-alarm callout appears and hold with a subtle push-in. | ARES can mistake bedrock for a large rock. |
+| 16–20 s | Terrain composition | Switch to `scene_06`. Animate the bars while keeping the verified percentages fixed. | Shares describe predictions on unmasked image pixels. |
 | 20–31 s | Confidence Explorer | Blend a dark-to-bright heatmap over the grayscale photo. Outline the error and compare two verified samples. | High confidence can accompany an error. |
 | 31–41 s | Human vs AI | Slide between expert and predicted layers. Hatch disagreements in white. Include one agreement example. | Only labelled pixels count. |
 | 41–53 s | Failure investigation | Show matched crops for a false alarm and a missed rock. Name the expert and predicted classes. | The confusion goes both ways. |
@@ -66,18 +66,18 @@ Counts in the table refer to full scenes at 256 × 256. The 90% descriptive cuto
 
 ### P1 stills and shared fixes
 
-- [Scanner](showcase/previews/Scanner.png) — Both navigation masks in `scene_01` are empty. Apply them and restrict the overlay to min1 coverage to keep the sky and unlabelled distance grayscale. The right-edge notch came from an unlabelled final column. Crop that column from the photo and overlays together. The caption reads “AI · labelled area”. The sweep shows all labelled predictions. At the 44% split, every visible red prediction is expert-labelled bedrock. Only then show “False alarm: experts say bedrock” at (178, 83).
+- [Scanner](showcase/previews/Scanner.png) — Both navigation masks in `scene_01` are empty. Apply them and restrict the overlay to min1 coverage to keep the sky and unlabelled distance grayscale. The rightmost column contains 224 unlabelled pixels, including those beside the notch, and 32 expert-labelled bedrock pixels. The display crops this column from the photo and overlays together. The caption reads “AI · labelled area”. The sweep covers the displayed labelled predictions. At the 44% split, every visible red prediction is expert-labelled bedrock. Only then show “False alarm: experts say bedrock” at (178, 83).
 - [Confidence](showcase/previews/Confidence.png) — In `scene_00`, the marked pixels (96, 40) and (125, 45) are inside the same bedrock-to-large-rock error mask. Their stored confidence values are 254/255 (99.6%) and 131/255 (51.4%). Both have the min1 label bedrock. Crop the top two mask rows from all aligned layers and offset both markers equally to remove the stray top line.
 - [Failure](showcase/previews/Failure.png) — Both panels use the same 112 × 112 crop starting at (69, 14) in `scene_04`. “Expert: large rock” uses a faint red fill and “ARES: bedrock” uses faint blue. Both use 21% opacity and 2 px outlines. The central rock accounts for 782 highlighted pixels. The caption reports **2,865** across the full scene.
 
 ### P2 scanner preview
 
-The silent clip covers seconds 05–20 of the planned film. Its own clock starts at zero.
+The [revised silent clip](showcase/previews/ARES_P2_Scanner.mp4) covers seconds 05–20 of the planned film. Its own clock starts at zero. The [previous preview](showcase/previews/ARES_P2_Scanner_v1.mp4) is preserved for comparison.
 
 | Preview time | Completed sequence |
 |---|---|
-| 00–12 s | White sweep, class reveal, rock isolation, return to the approved split and verified false-alarm annotation on `scene_01`. |
-| 12–15 s | Predicted terrain mix for `scene_06`, calculated across 54,784 pixels after applying the rover and range masks. |
+| 00–11 s | Earlier sweep, class reveal, rock isolation and return to the approved split on `scene_01`. The headline transitions from the opening question to “ARES called it large rock.” as the verified annotation appears. A 2.5% push-in uses one transform for the photo, masks, split and annotation. |
+| 11–15 s | Predicted terrain mix for `scene_06`, calculated across 54,784 pixels after applying the rover and range masks. Percentages stay fixed while the bars grow. The caption explicitly identifies zero large rock as the model prediction. |
 
 | Predicted class | Pixels | Displayed share |
 |---|---:|---:|
@@ -133,7 +133,7 @@ The [layer exporter](showcase/export_layers.py) is optional. It reads `data/ares
 | Phase | Work | Status or completion criterion |
 |---|---|---|
 | P1 — Visual prototype | Three Remotion stills, phone-size review and shared component refinements. | **Complete and approved.** Initial stills `7f216a5`, revisions `67acd7c`, shared fixes `8ce8a64`. |
-| P2 — Scanner | Animated sweep, class reveal, isolation, callout and terrain composition. | **Complete, awaiting approval.** Preview and source committed in `30beb6a`. |
+| P2 — Scanner | Revised sweep, headline, annotation hold and terrain composition. | **Complete, awaiting approval of the revised preview.** The original version from `30beb6a` is preserved. |
 | P3 — Confidence | Animate the confidence heatmap and highlight uncertainty and confident errors. | Labels, scale and selected examples match the exported values. |
 | P4 — Comparison | Animate the expert/prediction divider and disagreement map. | Matched crops stay aligned and unlabelled areas are excluded. |
 | P5 — Investigation | Build annotated close-ups for the two failure directions. | Each crop has the correct class direction, annotation level and count scope. |
@@ -165,7 +165,7 @@ Use NASA's AI4Mars Curiosity imagery and credit the data source. Describe ARES a
 
 ## 9. Deliverables and export settings
 
-All four files under `previews/` are complete. The cover and 60-second film under `output/` are planned for P6.
+The three stills and both versions of the scanner preview are under `previews/`. The cover and 60-second film under `output/` are planned for P6.
 
 ```text
 ARES/
@@ -179,7 +179,8 @@ ARES/
     │   ├── Scanner.png
     │   ├── Confidence.png
     │   ├── Failure.png
-    │   └── ARES_P2_Scanner.mp4
+    │   ├── ARES_P2_Scanner.mp4
+    │   └── ARES_P2_Scanner_v1.mp4
     └── output/
         ├── ARES_Showcase.mp4
         └── ARES_Cover.png

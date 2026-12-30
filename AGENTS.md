@@ -21,7 +21,7 @@ Read [START_HERE.md](START_HERE.md) and [plan.md](plan.md). The plan is the curr
 | `showcase/public/`, `showcase/src/layers.json` | Committed inputs that let the showcase render independently of the model |
 | `showcase/src/Frames.jsx`, `style.css` | Shared scientific layers, composition layout and type |
 | `showcase/src/index.jsx`, `ScannerPreview.jsx` | Registers three stills and the P2 composition. Scanner timing lives here |
-| `showcase/previews/` | Three review PNGs and `ARES_P2_Scanner.mp4` |
+| `showcase/previews/` | Three review PNGs, the current `ARES_P2_Scanner.mp4` and the preserved `ARES_P2_Scanner_v1.mp4` |
 | `archive/` | Earlier notebooks, figures and the parked Mission Control simulation. No active web development |
 
 ## Scientific rules
@@ -67,7 +67,7 @@ uv pip install --python .venv/Scripts/python.exe -r ml/requirements-cpu.txt
 
 - Require matching support counts. CPU tolerances are 0.5% differing class labels per scene and 0.5 percentage points per score. Check the full report against `results/cpu_check.json` without redirecting over it.
 - The route check covers 65,536 grid cells and 99 endpoint pairs with absolute cost tolerance 1e-8. Run only when relevant to archived code or shared data.
-- For P1/P2 verify three 1080 × 1350 PNGs and a silent 450-frame, 30 FPS, 15-second H.264 preview. Compare regenerated layers, counters and renders against the baseline. Check phone readability, 32 px minimum text, outlines and sample positions. Preserve the current visuals during maintenance.
+- For P1/P2 verify three 1080 × 1350 PNGs and a silent 450-frame, 30 FPS, 15-second H.264 preview. The scanner occupies 330 frames and the composition occupies 120. Compare regenerated layers, fixed percentages and renders against reviewed versions. Check phone readability, 32 px minimum text, outlines and sample positions. Preserve the current visuals during maintenance.
 - For the scanner, keep unlabelled sky grayscale and show the bedrock callout only at the verified split. The confidence points and paired failure crops are specified in the plan. Keep the end-card requirement of 12.3% large-rock min1 IoU.
 
 ## GitHub collaboration
