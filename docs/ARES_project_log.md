@@ -1,6 +1,6 @@
 # ARES: project log and roadmap
 
-The experiment record below dates from 28 December 2026. The [showcase plan](../plan.md) tracks current decisions. P1–P4 are approved, and the 60-second film and cover await final review. The routing demo is archived.
+The experiment record below dates from 28 December 2026. The [showcase plan](../plan.md) tracks current decisions. P1–P7 are complete. The 60-second film and cover were approved at `f22c135`. The routing demo is archived.
 
 ARES labels Curiosity rover photos as **soil, bedrock, sand or large rock** (NASA's AI4Mars data, `hassanjbara/AI4MARS`), then simulates a route across the predicted terrain. It is a student project, not flight software.
 
@@ -10,7 +10,7 @@ ARES labels Curiosity rover photos as **soil, bedrock, sand or large rock** (NAS
 | M1: data integrity, masks, leakage audit | Critical | Done |
 | M2: reproducible retraining and evaluation | Critical | Epoch 14 reproduced on a fresh CPU environment |
 | M3: hazard simulation and Mission Control | High | Complete and archived |
-| M4: documentation, deployment, showcase | High | Repository organized. Final film and cover rendered and awaiting final review. |
+| M4: documentation, deployment, showcase | High | Portfolio repository ready. Final film and cover approved. |
 
 ---
 

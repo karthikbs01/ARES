@@ -143,7 +143,6 @@ def export():
                 focus[55:90, 74:175] = wrong[55:90, 74:175]
                 require(focus[60:83, 78:171].sum() == focus.sum() > 0, sid)
                 mask(f"{sid}-focus.png", focus)
-                rock_layers(sid, wrong)
     (HERE / "src/layers.json").write_text(json.dumps(data, indent=2) + "\n", encoding="utf8")
     print(json.dumps(data, indent=2))
 

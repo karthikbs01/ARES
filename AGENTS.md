@@ -4,7 +4,7 @@
 
 Read [START_HERE.md](START_HERE.md) and [plan.md](plan.md). The plan is the current film specification. [README.md](README.md) contains setup and reproduction commands. [The experiment log](docs/ARES_project_log.md) preserves history, including parked ideas. Follow the user's latest explicit scope and approval decisions.
 
-**P1–P4 approved. P5–P7 complete. Final film and cover await user review.** Wait for explicit direction before revising the film or publishing. Record approval and the reviewed commit in the plan when the user supplies it.
+**P1–P7 complete. The final film and cover were approved at `f22c135`.** Wait for explicit direction before revising the film or publishing. Record approval and the reviewed commit in the plan when the user supplies it.
 
 ## Repository map and data flow
 
@@ -21,7 +21,7 @@ Read [START_HERE.md](START_HERE.md) and [plan.md](plan.md). The plan is the curr
 | `showcase/public/`, `showcase/src/layers.json` | Committed inputs that let the showcase render independently of the model |
 | `showcase/src/Frames.jsx`, `style.css` | Shared scientific layers, composition layout and type |
 | `showcase/src/index.jsx`, `ScannerPreview.jsx`, `ComparisonPreview.jsx` | Registers three stills and the P2–P4 compositions. Contains their timing |
-| `showcase/previews/` | Three review PNGs, both P2 scanner versions, P3 confidence and P4 comparison |
+| `showcase/previews/` | Three review PNGs and the approved P2–P4 clips |
 | `showcase/src/Showcase.jsx`, `showcase/public/audio/` | Final edit, transition timing and supplied WAV sources |
 | `showcase/output/` | 60-second review film and portrait cover |
 | `archive/` | Earlier notebooks, figures and the parked Mission Control simulation. No active web development |

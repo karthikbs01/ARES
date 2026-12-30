@@ -1,10 +1,10 @@
 # ARES — Cinematic ML showcase
 
-**Status** — P1–P4 approved. P2 was approved at `c48c6ff`, P3 at `75a816f` and P4 at `c582ed3`. The combined P5–P7 production cycle is complete. The [60-second film](showcase/output/ARES_Showcase.mp4) and [cover](showcase/output/ARES_Cover.png) await final review.
+**Status** — P1–P7 complete. The final film and cover were approved at `f22c135`. Earlier approvals remain recorded below.
 
 **Goal** — Create a 60-second LinkedIn video showing how a neural network interprets Mars rover photographs, where it is confident and where it makes mistakes. The viewer should understand the story with the sound muted.
 
-**Next decision** — Review the film and cover before publishing.
+The portfolio repository contains the approved film. LinkedIn publication is a separate step.
 
 For repository navigation see [START_HERE.md](START_HERE.md). Read [AGENTS.md](AGENTS.md) before editing. The [project log](docs/ARES_project_log.md) preserves the earlier experiments and routing simulation.
 
@@ -72,7 +72,7 @@ Counts in the table refer to full scenes at 256 × 256. The 90% descriptive cuto
 
 ### P2 scanner preview
 
-The [revised silent clip](showcase/previews/ARES_P2_Scanner.mp4) covers seconds 05–20 of the planned film. Its own clock starts at zero. The [previous preview](showcase/previews/ARES_P2_Scanner_v1.mp4) is preserved for comparison.
+The [revised silent clip](showcase/previews/ARES_P2_Scanner.mp4) covers seconds 05–20 of the planned film. Its own clock starts at zero. The original P2 cut is preserved in commit `30beb6a`.
 
 | Preview time | Completed sequence |
 |---|---|
@@ -171,7 +171,7 @@ The [layer exporter](showcase/export_layers.py) is optional. It reads `data/ares
 | P3 — Confidence | Reveal the heatmap, expert error outline and two verified confidence markers. | **Approved at `75a816f`.** |
 | P4 — Comparison | Animate the expert/prediction divider, show the min1 disagreement mask and contrast with sand agreement. | **Approved at `c582ed3`.** |
 | P5 — Investigation | Build annotated close-ups for the two failure directions. | Complete. Both examples identify min1, class direction and full-scene count scope. |
-| P6 — Production | Finish the intro, results, transitions, captions, soundtrack, cues, cover and full render. | Complete. Film and cover await final review. |
+| P6 — Production | Finish the intro, results, transitions, captions, soundtrack, cues, cover and full render. | Complete. Film and cover approved at `f22c135`. |
 | P7 — Verification | Check metrics, masks, typography, timing, playback and output specification. | Complete. Final checks are listed below. |
 
 ## 8. Scientific integrity
@@ -214,7 +214,6 @@ ARES/
     │   ├── Confidence.png
     │   ├── Failure.png
     │   ├── ARES_P2_Scanner.mp4
-    │   ├── ARES_P2_Scanner_v1.mp4
     │   ├── ARES_P3_Confidence.mp4
     │   └── ARES_P4_Comparison.mp4
     └── output/
@@ -251,4 +250,4 @@ ARES/
 - [x] Compare the four cue windows against the supplied audio. The polished mix measured −17.7 LUFS integrated and −4.0 dBTP, with no clipping.
 - [x] Confirm the locked checkpoint hash and retain the existing previews, data, results, notebook and archive.
 
-Final review includes listening to the mix on the target device. The production checks used decoded audio, cue alignment and loudness measurements.
+Production audio verification used decoded audio, cue alignment and loudness measurements. The approved film was checked into the portfolio repository without further media changes.

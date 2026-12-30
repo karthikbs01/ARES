@@ -1,73 +1,70 @@
 # ARES
+### Can AI tell bedrock from a boulder?
 
-**Can AI tell bedrock from a boulder?** ARES uses a ResNet-18 U-Net to classify pixels in Curiosity rover photographs as soil, bedrock, sand or large rock. Its most instructive errors are the places where it confidently confuses bedrock and large rock.
+[![GitHub badge for PyTorch](https://img.shields.io/badge/model-PyTorch-343a40?logo=pytorch)](ml/checkpoint.py)
+[![GitHub badge for Remotion](https://img.shields.io/badge/film-Remotion-343a40)](showcase/package.json)
 
-**[Watch or download the 60-second film](showcase/output/ARES_Showcase.mp4)** · [Cover](showcase/output/ARES_Cover.png) · [Start here](START_HERE.md) · [Film plan](plan.md) · [Collaboration rules](AGENTS.md)
+<p align="center">
+  <a href="showcase/output/ARES_Showcase.mp4"><img src="showcase/output/ARES_Cover.png" width="360" alt="ARES film cover with a Curiosity rover photograph and the question Can AI tell bedrock from a boulder?"></a>
+</p>
+<p align="center">
+  <a href="showcase/output/ARES_Showcase.mp4"><strong>Watch the approved 60-second film</strong></a> ·
+  <a href="results/expert_results.json">Evaluation data</a> ·
+  <a href="START_HERE.md">Project handoff</a>
+</p>
 
-P1–P4 are approved. Combined production and verification for P5–P7 are complete. The film and cover **await final user review**. The approved sequence references remain available. [P2 scanner](showcase/previews/ARES_P2_Scanner.mp4) · [P3 confidence](showcase/previews/ARES_P3_Confidence.mp4) · [P4 comparison](showcase/previews/ARES_P4_Comparison.mp4)
+## Why this project
 
-| Terrain scanner | Confidence | Missed rock |
-|---|---|---|
-| [![Grayscale scan and false alarm](showcase/previews/Scanner.png)](showcase/previews/Scanner.png) | [![A high and lower confidence error](showcase/previews/Confidence.png)](showcase/previews/Confidence.png) | [![Same rock under expert and model labels](showcase/previews/Failure.png)](showcase/previews/Failure.png) |
+Bedrock and large rocks can look similar in a rover image. ARES classifies each pixel as soil, bedrock, sand or large rock, then shows where the model agrees with experts and where it gets things wrong. The film follows two directions of the rock–bedrock confusion and shows why a high softmax score alone cannot establish correctness. ARES is an independent student project using NASA AI4Mars imagery and labels.
 
-These are selected examples. The scanner shows predictions on labelled terrain. The terrain breakdown uses all unmasked pixels in a different photograph.
+## Data and model
 
-## What the model learned
+```mermaid
+flowchart LR
+  A["Curiosity Navcam<br/>256 × 256 image"] --> B["ImageNet-initialized<br/>ResNet-18 encoder"]
+  B --> C["U-Net decoder<br/>with skip connections"]
+  C --> D["Four per-pixel class scores"]
+  D --> E["Terrain masks"]
+  D --> F["Maximum softmax score"]
+  E --> G["Expert comparison<br/>on valid labelled pixels"]
+```
 
-This independent student project uses NASA's AI4Mars data via the [pinned dataset snapshot](https://huggingface.co/datasets/hassanjbara/AI4MARS/tree/93dbb79de6cd234799750b6129fbfb3b197582fa). The corrected split contains 13,438 training images and 182 validation images. It separates 24-hour camera-time blocks and excludes each expert block and its immediate neighbours. Terrain may still recur across blocks. Rover hardware, out-of-range terrain and unlabelled pixels are excluded from scoring.
+1. **Audit and split.** Grouped frames into 24-hour camera-time blocks and separated training from validation. Excluded expert blocks and adjacent blocks. The audited development split contains **13,438 training** and **182 validation** images. The workflow also excludes rover hardware, out-of-range regions and unlabelled pixels.
+2. **Train.** Used 256 × 256 inputs, a fresh ImageNet-initialized encoder, a new decoder, targeted rock sampling, weighted cross-entropy and Dice loss.
+3. **Lock and evaluate.** Selected epoch 14 of 15 on validation at **85.38% mean IoU**, then evaluated the locked checkpoint against both expert annotation levels.
 
-Training used 256 × 256 inputs, an ImageNet-initialized encoder, a new decoder, additional sampling of rock scenes, weighted cross-entropy and Dice loss. Validation selected epoch 14 of 15 at **85.38% mIoU**. Mean intersection over union measures average overlap across the four classes.
+[Dataset paper](https://openaccess.thecvf.com/content/CVPR2021W/AI4Space/papers/Swan_AI4MARS_A_Dataset_for_Terrain-Aware_Autonomous_Driving_on_Mars_CVPRW_2021_paper.pdf) · [Pinned dataset snapshot](https://huggingface.co/datasets/hassanjbara/AI4MARS/tree/93dbb79de6cd234799750b6129fbfb3b197582fa) · [Split audit](data/ARES_M1.zip) · [Training notebook](notebooks/ARES_02_UNet_Training.ipynb)
 
-| Expert level | mIoU | Pixel accuracy | Large-rock IoU | Images with labelled large rock |
+## Expert evaluation
+
+| Annotation level | Mean IoU | Pixel accuracy | Large-rock IoU | Images with labelled large rock |
 |---|---:|---:|---:|---:|
 | min3 | 86.08% | 98.02% | 57.5% | 5 |
 | min1 | 66.76% | 91.98% | 12.3% | 52 |
 
-Both levels cover the same 322 images. Min3 requires all three experts to label a pixel and agree. Min1 requires at least one expert label, with agreement among all available labels. **Expert images were seen in earlier experiments.** These results are descriptive. Only five min3 images include large-rock labels. Confidence measures the maximum softmax score and can be high even on wrong predictions. [AI4Mars paper, section 5](https://openaccess.thecvf.com/content/CVPR2021W/AI4Space/papers/Swan_AI4MARS_A_Dataset_for_Terrain-Aware_Autonomous_Driving_on_Mars_CVPRW_2021_paper.pdf#page=6) · [Full evaluation](results/expert_results.json)
+Both levels use the same **322 previously seen images**. Min3 requires three expert labels per pixel and min1 requires at least one. Both retain pixels where all available labels agree. The scores describe these evaluation masks. The five-image min3 large-rock subset limits confidence in that result, and terrain may recur across camera-time blocks. Mean IoU averages the overlap across the four terrain classes. [Label definitions, section 5](https://openaccess.thecvf.com/content/CVPR2021W/AI4Space/papers/Swan_AI4MARS_A_Dataset_for_Terrain-Aware_Autonomous_Driving_on_Mars_CVPRW_2021_paper.pdf#page=6) · [Full report with baselines and confusion matrices](results/expert_results.json)
 
-## Find the work
+## Inspect the predictions
 
-| Folder | Contents |
-|---|---|
-| [showcase/](showcase/) | Remotion source, derived layers, supplied WAVs, approved previews, final film and cover |
-| [notebooks/](notebooks/) | Recorded Colab workflow with outputs. Do not use Run all. |
-| [ml/](ml/) | Inference-only model definitions, checkpoint verifier and CPU/Colab requirements |
-| [data/](data/) | M1 split and audit ZIP plus the 16-scene export |
-| [models/](models/) | Locked checkpoint and historical weights in Git LFS |
-| [results/](results/) | Expert scores, CPU reproduction and recorded Colab environment |
-| [docs/](docs/) | [Experiment log and historical roadmap](docs/ARES_project_log.md) |
-| [archive/](archive/) | Full historical notebooks, figures and parked Mission Control simulation |
+| Terrain scan | Confidence | Missed rock |
+|---|---|---|
+| ![Terrain predictions over the source image](showcase/previews/Scanner.png) | ![Two confidence readings on a bedrock false alarm](showcase/previews/Confidence.png) | ![Aligned expert and model views of a missed rock](showcase/previews/Failure.png) |
 
-## Render the previews, film and cover
+- **Terrain scan and interpretation.** The labelled-area overlay marks verified false alarms. A separate view shows predicted class shares over all unmasked pixels.
+- **Confidence and expert comparison.** In Scene 00, pixels with scores of **99.6%** and **51.4%** were both predicted as rock and labelled bedrock. These scores are maximum softmax values. The expert comparison hatches disagreements on valid labelled pixels. [Comparison clip](showcase/previews/ARES_P4_Comparison.mp4)
+- **Failure investigation.** In the selected min1 examples, Scene 00 contains **11,948 bedrock pixels called large rock**, and Scene 04 contains **2,865 large-rock pixels called bedrock**. These are full-scene counts for two examples. [Film and selected examples](plan.md)
 
-The checked-in assets are sufficient for rendering. Reviewers can open the previews directly. For a fresh local checkout, use Git, Node.js 24 and npm. Git LFS is only needed to retrieve real checkpoint bytes. Commands below use PowerShell. Skip the clone and directory change if already in the repository.
+## Reproduce the work
+
+**Film and cover** use precomputed layers. From a checkout, use Node 24, npm and FFmpeg with the `setts` bitstream filter. The first render can download Remotion's browser.
 
 ```powershell
-git clone https://github.com/karthikbs01/ARES.git
-Set-Location ARES
 npm --prefix showcase ci
-npm --prefix showcase run studio
-```
-
-Studio is optional. The following commands write to `showcase/previews/`. Use a disposable checkout for comparisons. The first render may download Remotion's browser.
-
-```powershell
-npm --prefix showcase run stills
-npm --prefix showcase run preview
-npm --prefix showcase run preview:confidence
-npm --prefix showcase run preview:comparison
-```
-
-The final renders write to `showcase/output/`. The film uses the supplied soundtrack and four trimmed effects from the WAVs in `showcase/public/audio/`. The supplied MP3 duplicates are local copies and are excluded from Git. The film command requires FFmpeg with the `setts` bitstream filter to trim AAC padding without re-encoding.
-
-```powershell
 npm --prefix showcase run render:showcase
 npm --prefix showcase run render:cover
 ```
 
-## Verify the locked model
-
-Run from the repository root with Git LFS and uv installed. Use Python 3.13. The reference run used 3.13.18. The verifier only runs inference. It validates the checkpoint and downloads two hash-checked expert Parquet files, about 217 MB total. To work offline, append the path of a directory containing `min1.parquet` and `min3.parquet` to the last command.
+**Locked model** requires Git LFS, uv and Python 3.13 (reference run 3.13.18). The inference-only verifier downloads two hash-checked expert shards (about 217 MB). For offline use, pass the directory containing `min1.parquet` and `min3.parquet` as its only argument.
 
 ```powershell
 git lfs install --local
@@ -77,17 +74,10 @@ uv pip install --python .venv/Scripts/python.exe -r ml/requirements-cpu.txt
 .venv/Scripts/python.exe -B ml/check_checkpoint.py
 ```
 
-Compare stdout with [the saved CPU report](results/cpu_check.json). The check requires matching label counts, at most 0.5% changed predictions per scene and at most 0.5 percentage points of difference per score. The recorded CPU pass matched all 1,048,576 scene labels. Its largest score difference versus the T4 was 0.00839 percentage points.
+The recorded CPU run matched **all 1,048,576 exported scene labels**. The largest absolute metric difference from the T4 reference was **0.00839 percentage points**. To regenerate the film inputs after fetching the checkpoint, run `.venv/Scripts/python.exe -B showcase/export_layers.py`. [CPU report](results/cpu_check.json) · [Locked model](models/best.pt)
 
-The locked SHA-256 is `9bfdc9dff74ad7ab165e7303d8bbcb1a3052382191d6e34f3502192c3ad987d4`. To regenerate the showcase inputs in a test checkout, run `.venv/Scripts/python.exe -B showcase/export_layers.py`. The exporter verifies this hash and reads the existing ZIP without training. The [Colab pins](ml/requirements.txt) are separate from the local CPU environment.
+## Project record
 
-## Archived simulation
+[Production plan and verification](plan.md) · [Collaboration rules](AGENTS.md) · [Historical experiments](docs/ARES_project_log.md) · [Archived routing simulation](archive/mission-control/)
 
-The earlier A* work is parked. To reproduce it after CPU setup, run the commands below. The checker needs Node, restores 81 static files from the scene ZIP if missing, and compares the Python and JavaScript planners. Then open [localhost](http://127.0.0.1:8074/).
-
-```powershell
-.venv/Scripts/python.exe -B archive/mission-control/check_routes.py
-python -m http.server 8074 --bind 127.0.0.1 --directory archive/mission-control/site
-```
-
-Routes simulate movement in image space. Cost is unitless. False detections can force detours and missed rocks can leave hazards on a route. ARES is independent of NASA and has no operational navigation role.
+P1–P7 are complete. The final film was approved at `f22c135`. The earlier routing demo remains an image-space simulation.

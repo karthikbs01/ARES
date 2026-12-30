@@ -1,9 +1,9 @@
 # ARES handoff
 
-**P1–P4 approved.** P2 approval applies to `c48c6ff`, P3 to `75a816f` and P4 to `c582ed3`. The [60-second final film](showcase/output/ARES_Showcase.mp4) and [cover](showcase/output/ARES_Cover.png) await final user review.
+**P1–P7 complete.** The [final film](showcase/output/ARES_Showcase.mp4) and [cover](showcase/output/ARES_Cover.png) were approved at `f22c135`.
 
 1. Read [AGENTS.md](AGENTS.md) and [plan.md](plan.md) for scope, rendering rules and decisions.
-2. Watch the [approved P2 scanner clip](showcase/previews/ARES_P2_Scanner.mp4). The first 11 seconds show the scan, headline transition and aligned push-in on the confirmed bedrock false alarm. The final four seconds show fixed predicted percentages and animated bars. The caption identifies zero large-rock pixels as the model prediction. The [previous clip](showcase/previews/ARES_P2_Scanner_v1.mp4) is preserved.
+2. Watch the [approved P2 scanner clip](showcase/previews/ARES_P2_Scanner.mp4). The first 11 seconds show the scan, headline transition and aligned push-in on the confirmed bedrock false alarm. The final four seconds show fixed predicted percentages and animated bars. The caption identifies zero large-rock pixels as the model prediction. The original P2 cut is preserved in commit `30beb6a`.
 3. Compare the [P3 confidence preview](showcase/previews/ARES_P3_Confidence.mp4) with the approved [confidence still](showcase/previews/Confidence.png). It reveals the heatmap, expert error outline and two verified readings in sequence. The final headline reads “High confidence doesn’t mean correctness.” Both markers and the expert comparison stay visible. The [scanner](showcase/previews/Scanner.png) and [failure](showcase/previews/Failure.png) stills remain available.
 4. Review the [P4 comparison preview](showcase/previews/ARES_P4_Comparison.mp4). It uses an aligned divider and white hatching to compare min1 labels and ARES predictions. Scene 00 shows disagreement. Scene 14 shows sand agreement.
 5. Review the [polished film](showcase/output/ARES_Showcase.mp4) and [cover](showcase/output/ARES_Cover.png) at phone size. Look for the staggered opening title, progressive failure annotations and explanation of the two expert-label thresholds. Check playback with the revised mix and muted.
@@ -16,13 +16,13 @@
 - **M2** — The user finished training manually on a Colab T4. The [working notebook](notebooks/ARES_02_UNet_Training.ipynb) preserves outputs. Epoch 14 of 15 was selected on validation at 85.38% mIoU. The [locked model](models/best.pt) passed [CPU reproduction](results/cpu_check.json). Never retrain, replace the weights or run all notebook cells.
 - **Expert results** — Read the `new` entries in [expert_results.json](results/expert_results.json). The same 322 expert images were previously seen. Min3 and min1 mIoU are 86.08% and 66.76%. Large-rock IoU is 57.5% and 12.3% respectively. Only five min3 images have labelled large rocks.
 - **M3** — The [16-scene export](data/ares_scenes.zip) powers the showcase. The [parked dashboard](archive/mission-control/) demonstrated simulated routing and passed 99 route cases. Keep it outside the film.
-- **Showcase** — The 60-second LinkedIn film is rendered and awaits final review. Python exports layers. Remotion renders the visuals and mixes the supplied WAVs. Review the committed film directly without Colab, credentials or training.
+- **Showcase** — The 60-second portfolio film is complete and approved. Python exports layers. Remotion renders the visuals and mixes the supplied WAVs. Review the committed film directly without Colab, credentials or training.
 
 ## Share a task
 
 Give the other agent the repository URL, branch and commit, the precise task, permitted files and stopping point. For a review, paste the following.
 
-> Read AGENTS.md, START_HERE.md and plan.md in karthikbs01/ARES. Review the final 60-second film and cover for pacing, readability, mix, alignment and scientific accuracy. Report findings only. The film awaits final user approval. Do not publish.
+> Read AGENTS.md, START_HERE.md and plan.md in karthikbs01/ARES. Review the final 60-second film and cover for pacing, readability, mix, alignment and scientific accuracy. Report findings only. The delivered film was approved at `f22c135`. LinkedIn publication requires separate direction.
 
 A GitHub connection needs access to this repository. A source-only viewer may see LFS pointers instead of model bytes. All preview images, the MP4, scene exports and evaluation reports are ordinary Git files. No raw training shards, live Drive sessions or credentials are required for review.
 
