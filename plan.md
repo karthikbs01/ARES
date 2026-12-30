@@ -90,7 +90,7 @@ The zero is the model's prediction. Experts labelled 1,105 large-rock pixels in 
 
 ### P3 confidence preview
 
-The silent [11-second clip](showcase/previews/ARES_P3_Confidence.mp4) covers seconds 20–31 of the planned film. It starts on the approved Scene 00 grayscale crop, fades in the confidence heatmap and scale, then reveals the expert error outline and identifies each pixel in turn. The final hold uses the approved still layout. The values remain fixed at 99.6% and 51.4% once their markers appear. Both pixels were predicted as large rock and labelled bedrock in min1.
+The silent [11-second clip](showcase/previews/ARES_P3_Confidence.mp4) covers seconds 20–31 of the planned film. It starts on the approved Scene 00 grayscale crop, fades in the confidence heatmap and scale, then reveals the expert error outline and identifies each pixel in turn. At 8 seconds, the headline starts transitioning to “High confidence doesn’t mean correctness.” The 99.6% and 51.4% markers remain visible with the expert comparison. They show model confidence at two pixels. Both predictions were large rock, and both min1 expert labels were bedrock.
 
 ## 5. Inputs and calculations
 

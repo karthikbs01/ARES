@@ -4,7 +4,7 @@
 
 1. Read [AGENTS.md](AGENTS.md) and [plan.md](plan.md) for scope, rendering rules and decisions.
 2. Watch the [approved P2 scanner clip](showcase/previews/ARES_P2_Scanner.mp4). The first 11 seconds show the scan, headline transition and aligned push-in on the confirmed bedrock false alarm. The final four seconds show fixed predicted percentages and animated bars. The caption identifies zero large-rock pixels as the model prediction. The [previous clip](showcase/previews/ARES_P2_Scanner_v1.mp4) is preserved.
-3. Compare the [P3 confidence preview](showcase/previews/ARES_P3_Confidence.mp4) with the approved [confidence still](showcase/previews/Confidence.png). It reveals the heatmap, expert error outline and the two verified readings in sequence. The [scanner](showcase/previews/Scanner.png) and [failure](showcase/previews/Failure.png) stills remain available.
+3. Compare the [P3 confidence preview](showcase/previews/ARES_P3_Confidence.mp4) with the approved [confidence still](showcase/previews/Confidence.png). It reveals the heatmap, expert error outline and two verified readings in sequence. The final headline reads “High confidence doesn’t mean correctness.” Both markers and the expert comparison stay visible. The [scanner](showcase/previews/Scanner.png) and [failure](showcase/previews/Failure.png) stills remain available.
 4. For setup and verification, use the [README](README.md). For experimental history, read the [project log](docs/ARES_project_log.md). Its website roadmap is historical.
 
 ## From Colab to the scanner

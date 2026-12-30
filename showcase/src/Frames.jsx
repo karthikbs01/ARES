@@ -141,8 +141,13 @@ export const Heatmap = ({id, blend=1, outline=1, samples}) => {
   </>;
 };
 
-export const Confidence = ({blend, outline, samples}) => <Frame chapter="Model confidence" scene="scene_00" size={91}
-  title={<>Same mistake.<br/><em>Different confidence.</em></>}
+export const Confidence = ({blend, outline, samples, takeaway=0}) => <Frame chapter="Model confidence" scene="scene_00" size={91}
+  title={<>
+    <span style={{opacity:Math.max(0,1-2*takeaway)}}>Same mistake.<br/><em>Different confidence.</em></span>
+    {takeaway > .5 && <span style={{position:'absolute',inset:0,fontSize:78,opacity:2*takeaway-1}}>
+      High confidence<br/><em>doesn’t mean correctness.</em>
+    </span>}
+  </>}
   caption={<p style={{opacity:outline}}>Inside the outline, ARES predicted large rock.<br/>Experts labelled it bedrock <small>(min1)</small>.</p>}>
   <Heatmap id="scene_00" blend={blend} outline={outline} samples={samples}/>
 </Frame>;
