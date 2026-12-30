@@ -1,0 +1,12 @@
+# Colab Python 3.13.18 supplies google.colab (1.0.0).
+--extra-index-url https://download.pytorch.org/whl/cu130
+torch==2.14.1+cu130
+torchvision==0.29.1+cu130
+numpy==2.4.6
+pillow==13.0.0
+pyarrow==23.0.1
+pandas==2.2.3
+huggingface_hub==1.33.0
+matplotlib==3.10.0
+scikit-learn==1.6.1
+ipython==7.34.0

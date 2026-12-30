@@ -6,6 +6,8 @@
 
 **Next decision** — Wait for approval of P2 before starting the confidence animation. The confidence and failure previews are still images.
 
+For repository navigation see [START_HERE.md](START_HERE.md). Read [AGENTS.md](AGENTS.md) before editing. The [project log](docs/ARES_project_log.md) preserves the earlier experiments and routing simulation.
+
 ## 1. Story and scope
 
 **Opening hook** — “Can AI tell bedrock from a boulder?” Use the dataset term “large rock” for the class throughout the analysis.
@@ -15,7 +17,7 @@
 3. **Human vs AI** — Compare expert annotations, model predictions and an error map on the same image. Use an animated sliding divider to keep corresponding features aligned.
 4. **AI Failure Investigation Lab** — Examine both directions of the rock–bedrock confusion. Explain what the model called a rock and which real rock labels it missed.
 
-Use the existing 16-scene export and locked M2 results. Keep the website, A* planner and route simulation outside the film. No new website, hosting, 3D reconstruction, Colab session or GPU training is needed. Preserve all existing files, including the archived experiments and `best.pt`. Do not retrain, tune on the expert test or change the checkpoint.
+Use the existing 16-scene export and locked M2 results. Keep the website, A* planner and route simulation outside the film. No new website, hosting, 3D reconstruction, Colab session or GPU training is needed. Preserve all existing files, including the archived experiments and `models/best.pt`. Do not retrain, tune on the expert test or change the checkpoint.
 
 ## 2. Storyboard
 
@@ -48,7 +50,7 @@ Use a photo-led scientific film style. Keep the original Curiosity photograph gr
 
 ## 4. Scene selection
 
-Use the original zero-based IDs from `ares_scenes.zip`. Label these as **selected examples**. They illustrate particular behaviours and do not represent the distribution of the full expert set.
+Use the original zero-based IDs from `data/ares_scenes.zip`. Label these as **selected examples**. They illustrate particular behaviours and do not represent the distribution of the full expert set.
 
 All 16 records were checked against the exported masks, including the labelled pixel counts, class support, false and missed rock totals, sand counts and agreement. The archive has four false alarms, three missed rocks, six good examples and three sandy scenes. Preserve the manifest tag separately from the editorial role.
 
@@ -90,14 +92,14 @@ The zero is the model's prediction. Experts labelled 1,105 large-rock pixels in 
 
 | Input | Use |
 |---|---|
-| `ares_scenes.zip` → `scenes.json` | Scene IDs, original image names, tags, class order and model hash |
+| `data/ares_scenes.zip` → `scenes.json` | Scene IDs, original image names, tags, class order and model hash |
 | `photo.png` | 512 × 512 grayscale photograph for the visual background |
 | `pred.png` | 256 × 256 predicted class IDs in the order soil, bedrock, sand and large rock |
 | `conf.png` | 256 × 256 maximum softmax confidence, rounded to an 8-bit value |
 | `min1.png`, `min3.png` | Expert annotation layers for the two agreement levels |
 | `rover.png`, `range.png` | Exclude rover hardware and distant terrain |
-| `expert_results.json` | Full expert-set scores for the locked model under the `new` entries |
-| `cpu_check.json`, `ARES_project_log.md` | Reproduction evidence, split, validation score, model identity and limitations |
+| `results/expert_results.json` | Full expert-set scores for the locked model under the `new` entries |
+| `results/cpu_check.json`, `docs/ARES_project_log.md` | Reproduction evidence, split, validation score, model identity and limitations |
 
 Calculate at the native 256 × 256 prediction resolution before resizing for display.
 
@@ -111,20 +113,20 @@ Calculate at the native 256 × 256 prediction resolution before resizing for dis
 
 Python only exports verified data layers and JSON statistics from the existing ZIP. Remotion handles layout, image compositing, typography, charts, camera movement, stills and later animation, audio and video rendering. Use FFprobe for final technical checks. Keep the project and dependencies local to `showcase/`.
 
-1. All 14 official `remotion-dev/skills` were installed locally for Codex. Node dependencies are pinned in the local lockfile.
+1. All 14 official Remotion skills were installed on the original workstation. The repository tracks the skill lockfile and Node dependency lockfile. Skill installation is optional for rendering.
 2. Export the grayscale photographs, aligned data planes and source-linked counts with Python, NumPy and Pillow. Check the model hash and class order. Keep statistical calculations out of the visual components.
 3. Build reusable React components for the frame, labels, photo, class masks, confidence and disagreement. Use them in P1 and the later film. Render the three P1 PNGs with Remotion at 1080 × 1350.
 4. If setup blocks Remotion, report the blocker and wait for approval before switching to Python rendering. Both completed phases used Remotion.
 
-To reproduce the previews from the project root, use the following PowerShell commands. The data export needs the original archive, checkpoint, expert results, NumPy and Pillow.
+The showcase is self-contained for rendering. Use a disposable checkout to avoid replacing the review files. From the repository root with Node 24 and npm installed, run
 
 ```powershell
-Set-Location showcase
-npm ci
-npm run layers
-npm run stills
-npm run preview
+npm --prefix showcase ci
+npm --prefix showcase run stills
+npm --prefix showcase run preview
 ```
+
+The [layer exporter](showcase/export_layers.py) is optional. It reads `data/ares_scenes.zip`, `results/expert_results.json` and the hydrated LFS file `models/best.pt`. To verify layers, follow the [CPU setup](README.md#verify-the-locked-model) and run `.venv/Scripts/python.exe showcase/export_layers.py` before rendering. The checked-in layers and previews must stay unchanged unless the user approves a revision.
 
 ## 7. Production phases and approval
 
@@ -166,7 +168,7 @@ Use NASA's AI4Mars Curiosity imagery and credit the data source. Describe ARES a
 All four files under `previews/` are complete. The cover and 60-second film under `output/` are planned for P6.
 
 ```text
-AI4Mars/
+ARES/
 └── showcase/
     ├── package.json
     ├── package-lock.json

@@ -37,10 +37,13 @@ def rock_layers(sid, bits):
 def export():
     PUBLIC.mkdir(exist_ok=True)
     (HERE / "src").mkdir(exist_ok=True)
-    results = json.loads((ROOT / "expert_results.json").read_text())
-    digest = hashlib.sha256((ROOT / "best.pt").read_bytes()).hexdigest()
+    results = json.loads((ROOT / "results/expert_results.json").read_text())
+    weights = ROOT / "models/best.pt"
+    require(weights.is_file() and weights.stat().st_size > 1024,
+            "Run git lfs pull --include=models/best.pt from the repository root.")
+    digest = hashlib.sha256(weights.read_bytes()).hexdigest()
     data = {}
-    with ZipFile(ROOT / "ares_scenes.zip") as z:
+    with ZipFile(ROOT / "data/ares_scenes.zip") as z:
         meta = json.loads(z.read("scenes.json"))
         require(meta["model_sha256"] == results["checkpoint_sha256"] == digest, "Model mismatch")
         require(meta["classes"] == ["soil", "bedrock", "sand", "large_rock"], "Class order")

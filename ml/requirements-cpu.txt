@@ -1,0 +1,8 @@
+# Python 3.13.18. SciPy is used by the route parity check.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.14.1+cpu
+torchvision==0.29.1+cpu
+numpy==2.4.6
+pillow==13.0.0
+pyarrow==23.0.1
+scipy==1.16.3

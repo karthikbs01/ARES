@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARES · Mission Control</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="console.css">
+  <script type="module" src="console.mjs"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+    <symbol id="scan" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5M1 12h22"/></symbol>
+    <symbol id="route" viewBox="0 0 24 24"><circle cx="5" cy="18" r="3"/><circle cx="19" cy="6" r="3"/><path d="M8 18h10a3 3 0 0 0 0-6H6a3 3 0 0 1 0-6h10"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+  </svg>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 52 38" fill="currentColor" aria-hidden="true"><path d="M1 34 23 3h8L11 34zm14 0 16-25 19 25H39l-9-12-3 5h4l5 7z"/></svg>
+      ARES
+    </div>
+    <h1>Mission Control</h1>
+    <span class="mode"><i></i>Route simulation</span>
+  </header>
+  <main>
+    <section class="library panel" aria-label="Scenes">
+      <h2><svg><use href="#grid"/></svg>Scene library <small>16</small></h2>
+      <div id="gallery"></div>
+      <div class="pager">
+        <button id="prev" aria-label="Previous page of scenes"><svg><use href="#arrow"/></svg></button>
+        <span id="page"></span>
+        <button id="next" aria-label="Next page of scenes"><svg><use href="#arrow"/></svg></button>
+      </div>
+    </section>
+    <section class="viewer" aria-label="Terrain viewer">
+      <div class="sceneTitle">
+        <h2 id="scene">Scene</h2>
+        <div>Selected example <span id="tag"></span></div>
+      </div>
+      <div class="frame">
+        <canvas id="map" width="1024" height="1024" tabindex="0" aria-label="Terrain map. Use arrow keys to move, Enter to place a waypoint." aria-describedby="status"></canvas>
+        <div class="overlay" aria-hidden="true"><b id="view">Navcam</b><span id="pointer"></span></div>
+      </div>
+      <div class="caption"><span id="source"></span><span>64 × 64 GRID</span></div>
+    </section>
+    <aside>
+      <section class="panel controls">
+        <h2><svg><use href="#route"/></svg>Route planner
+          <button id="resetBtn" aria-label="Reset scene" title="Reset scene"><svg><use href="#reset"/></svg></button>
+        </h2>
+        <div class="inner">
+          <div class="step" id="step">01 / SCAN</div>
+          <p id="status" role="status">Loading scene…</p>
+          <div class="waypoints">
+            <button id="start" disabled><i></i>Start<output>Unset</output></button>
+            <button id="goal" disabled><i></i>Goal<output>Unset</output></button>
+          </div>
+          <button id="action" disabled><svg><use href="#scan"/></svg><span>Scan terrain</span></button>
+          <div class="stats">
+            <div>Cells explored<strong id="visited">—</strong></div>
+            <div>Route cost<strong id="cost">—</strong></div>
+          </div>
+        </div>
+      </section>
+      <section class="panel legend">
+        <h2><svg><use href="#layers"/></svg>Terrain key</h2>
+        <div class="inner">
+          <ul>
+            <li><i></i>Soil</li><li><i></i>Bedrock</li>
+            <li><i></i>Sand</li><li><i></i>Large rock</li>
+            <li><i></i>Blocked cell</li><li><i></i>A* search</li>
+          </ul>
+          <p>Large rocks, rover hardware and range masks block travel with a one-cell buffer. Sand and uncertainty raise simulated cost.</p>
+        </div>
+      </section>
+    </aside>
+  </main>
+  <footer>
+    <strong>AI4Mars · Curiosity Navcam</strong>
+    <span>Colorized photos · Epoch 14 predictions · Expert images previously seen</span>
+    <span>False rock detections can cause detours. Missed rocks can leave hazards on the route.</span>
+  </footer>
+  <noscript>Enable JavaScript to use the simulator.</noscript>
+</body>
+</html>
