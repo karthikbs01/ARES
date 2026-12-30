@@ -5,6 +5,7 @@
     "layers": "python -B export_layers.py",
     "studio": "remotion studio src/index.jsx",
     "preview": "remotion render src/index.jsx ScannerPreview previews/ARES_P2_Scanner.mp4 --codec=h264 --crf=16 --pixel-format=yuv420p --concurrency=3 --is-production=false",
+    "preview:confidence": "remotion render src/index.jsx ConfidencePreview previews/ARES_P3_Confidence.mp4 --codec=h264 --crf=16 --pixel-format=yuv420p --concurrency=3 --muted --is-production=false",
     "stills": "remotion still src/index.jsx Scanner previews/Scanner.png && remotion still src/index.jsx Confidence previews/Confidence.png && remotion still src/index.jsx Failure previews/Failure.png"
   },
   "dependencies": {

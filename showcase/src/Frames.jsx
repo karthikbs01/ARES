@@ -102,7 +102,7 @@ const ConfidenceScale = () => <div className="scale">
   <div className="ticks"><span>0%</span><span>50%</span><span>100%</span></div>
 </div>;
 
-export const Heatmap = ({id}) => {
+export const Heatmap = ({id, blend=1, outline=1, samples}) => {
   const zoom = 6;
   const offsetX = -190;
   // Keep the first-row coverage boundary above the displayed crop.
@@ -120,14 +120,14 @@ export const Heatmap = ({id}) => {
     <div className="source" style={{left:offsetX,top:offsetY,width:256*zoom,height:256*zoom}}>
       <Photo id={id}/>
       <Img src={staticFile(id+'-conf.png')} style={{position:'absolute',inset:0,
-        width:'100%',filter:'url(#blue)',opacity:.58,imageRendering:'pixelated'}}/>
-      <Mask id={id} plane="mistake" paint="white" outline={4}/>
+        width:'100%',filter:'url(#blue)',opacity:.58*blend,imageRendering:'pixelated'}}/>
+      <Mask id={id} plane="mistake" paint="white" outline={4} opacity={outline}/>
     </div>
     <svg width="1080" height="670" style={{position:'absolute'}}>
       {layers[id].samples.map(({x,y,byte},i) => {
         const cx = offsetX+(x+.5)*zoom, cy = offsetY+(y+.5)*zoom;
         const anchor = i ? 872 : 204;
-        return <g key={x}>
+        return <g key={x} opacity={samples?.[i] ?? 1}>
           <path d={`M${cx} ${cy}L${anchor} 420V450`} stroke="#091421" fill="none" strokeWidth="4"/>
           <circle cx={cx} cy={cy} r="14" stroke="white" strokeWidth="9" fill="none"/>
           <circle cx={cx} cy={cy} r="14" stroke="#091421" strokeWidth="5" fill="none"/>
@@ -137,14 +137,14 @@ export const Heatmap = ({id}) => {
         </g>;
       })}
     </svg>
-    <ConfidenceScale/>
+    <AbsoluteFill style={{opacity:blend,pointerEvents:'none'}}><ConfidenceScale/></AbsoluteFill>
   </>;
 };
 
-export const Confidence = () => <Frame chapter="Model confidence" scene="scene_00" size={91}
+export const Confidence = ({blend, outline, samples}) => <Frame chapter="Model confidence" scene="scene_00" size={91}
   title={<>Same mistake.<br/><em>Different confidence.</em></>}
-  caption={<p>Inside the outline, ARES predicted large rock.<br/>Experts labelled it bedrock <small>(min1)</small>.</p>}>
-  <Heatmap id="scene_00"/>
+  caption={<p style={{opacity:outline}}>Inside the outline, ARES predicted large rock.<br/>Experts labelled it bedrock <small>(min1)</small>.</p>}>
+  <Heatmap id="scene_00" blend={blend} outline={outline} samples={samples}/>
 </Frame>;
 
 export const MissedRock = ({id, label, color, fill}) => {

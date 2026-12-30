@@ -4,7 +4,7 @@
 
 Read [START_HERE.md](START_HERE.md) and [plan.md](plan.md). The plan is the current film specification. [README.md](README.md) contains setup and reproduction commands. [The experiment log](docs/ARES_project_log.md) preserves history, including parked ideas. Follow the user's latest explicit scope and approval decisions.
 
-**P1 approved. P2 complete and awaiting review. P3–P7 have not started.** A request to organize, test, review or publish the repository does not approve the clip. Do not begin P3, revise the approved frames, add sound or render the full film without explicit direction. Record approval and the reviewed commit in the plan when the user supplies it. Stop at the requested milestone.
+**P1 and P2 approved. P3 complete and awaiting review. P4–P7 remain pending.** A request to organize, test, review or publish the repository does not approve a clip. Wait for explicit direction before advancing phases, revising approved frames, adding sound or rendering the full film. Record approval and the reviewed commit in the plan when the user supplies it.
 
 ## Repository map and data flow
 
@@ -20,8 +20,8 @@ Read [START_HERE.md](START_HERE.md) and [plan.md](plan.md). The plan is the curr
 | `showcase/export_layers.py` | Reads the canonical ZIP, model hash and results. Emits masks, photos and computed measurements |
 | `showcase/public/`, `showcase/src/layers.json` | Committed inputs that let the showcase render independently of the model |
 | `showcase/src/Frames.jsx`, `style.css` | Shared scientific layers, composition layout and type |
-| `showcase/src/index.jsx`, `ScannerPreview.jsx` | Registers three stills and the P2 composition. Scanner timing lives here |
-| `showcase/previews/` | Three review PNGs, the current `ARES_P2_Scanner.mp4` and the preserved `ARES_P2_Scanner_v1.mp4` |
+| `showcase/src/index.jsx`, `ScannerPreview.jsx` | Registers three stills and the P2 and P3 compositions. Contains their timing |
+| `showcase/previews/` | Three review PNGs, both P2 scanner versions and the P3 confidence preview |
 | `archive/` | Earlier notebooks, figures and the parked Mission Control simulation. No active web development |
 
 ## Scientific rules
@@ -50,6 +50,7 @@ Studio is optional. Run these independently of the Studio server.
 ```powershell
 npm --prefix showcase run stills
 npm --prefix showcase run preview
+npm --prefix showcase run preview:confidence
 ffprobe -v error -show_entries stream=codec_name,width,height,avg_frame_rate,nb_frames,duration -of json showcase/previews/ARES_P2_Scanner.mp4
 ```
 

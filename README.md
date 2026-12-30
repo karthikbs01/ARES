@@ -4,7 +4,7 @@
 
 **[Watch or download the 15-second scanner preview](showcase/previews/ARES_P2_Scanner.mp4)** · [Start here](START_HERE.md) · [Film plan](plan.md) · [Collaboration rules](AGENTS.md)
 
-P1 is approved. The revised P2 preview is **awaiting user approval**. It is silent and covers seconds 05–20 of the planned film, with 11 seconds of scanning and four seconds of terrain composition. P3–P7 have not started. [Previous P2 preview](showcase/previews/ARES_P2_Scanner_v1.mp4)
+P1 and P2 are approved, with P2 approved at `c48c6ff`. The silent P3 preview covers seconds 20–31 of the planned film and **awaits approval**. P4–P7 remain pending. [P3 confidence preview](showcase/previews/ARES_P3_Confidence.mp4) · [Previous P2 preview](showcase/previews/ARES_P2_Scanner_v1.mp4)
 
 | Terrain scanner | Confidence | Missed rock |
 |---|---|---|
@@ -54,6 +54,7 @@ Studio is optional. The following commands write to `showcase/previews/`. Use a 
 ```powershell
 npm --prefix showcase run stills
 npm --prefix showcase run preview
+npm --prefix showcase run preview:confidence
 ```
 
 ## Verify the locked model

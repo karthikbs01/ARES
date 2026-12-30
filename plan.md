@@ -1,10 +1,10 @@
 # ARES — Cinematic ML showcase
 
-**Status** — P1 approved. P2 complete and awaiting review of the [15-second scanner preview](showcase/previews/ARES_P2_Scanner.mp4). P3–P7 have not started.
+**Status** — P1 approved. The [P2 scanner preview](showcase/previews/ARES_P2_Scanner.mp4) was approved at `c48c6ff`. The [P3 confidence preview](showcase/previews/ARES_P3_Confidence.mp4) awaits approval. P4–P7 remain pending.
 
 **Goal** — Create a 60-second LinkedIn video showing how a neural network interprets Mars rover photographs, where it is confident and where it makes mistakes. The viewer should understand the story with the sound muted.
 
-**Next decision** — Wait for approval of P2 before starting the confidence animation. The confidence and failure previews are still images.
+**Next decision** — Review the P3 confidence preview before starting P4.
 
 For repository navigation see [START_HERE.md](START_HERE.md). Read [AGENTS.md](AGENTS.md) before editing. The [project log](docs/ARES_project_log.md) preserves the earlier experiments and routing simulation.
 
@@ -88,6 +88,10 @@ The [revised silent clip](showcase/previews/ARES_P2_Scanner.mp4) covers seconds 
 
 The zero is the model's prediction. Experts labelled 1,105 large-rock pixels in this scene. The composition uses all valid image pixels, while the expert comparison uses only the 45,290 labelled pixels.
 
+### P3 confidence preview
+
+The silent [11-second clip](showcase/previews/ARES_P3_Confidence.mp4) covers seconds 20–31 of the planned film. It starts on the approved Scene 00 grayscale crop, fades in the confidence heatmap and scale, then reveals the expert error outline and identifies each pixel in turn. The final hold uses the approved still layout. The values remain fixed at 99.6% and 51.4% once their markers appear. Both pixels were predicted as large rock and labelled bedrock in min1.
+
 ## 5. Inputs and calculations
 
 | Input | Use |
@@ -116,7 +120,7 @@ Python only exports verified data layers and JSON statistics from the existing Z
 1. All 14 official Remotion skills were installed on the original workstation. The repository tracks the skill lockfile and Node dependency lockfile. Skill installation is optional for rendering.
 2. Export the grayscale photographs, aligned data planes and source-linked counts with Python, NumPy and Pillow. Check the model hash and class order. Keep statistical calculations out of the visual components.
 3. Build reusable React components for the frame, labels, photo, class masks, confidence and disagreement. Use them in P1 and the later film. Render the three P1 PNGs with Remotion at 1080 × 1350.
-4. If setup blocks Remotion, report the blocker and wait for approval before switching to Python rendering. Both completed phases used Remotion.
+4. If setup blocks Remotion, report the blocker and wait for approval before switching to Python rendering. All previews use Remotion.
 
 The showcase is self-contained for rendering. Use a disposable checkout to avoid replacing the review files. From the repository root with Node 24 and npm installed, run
 
@@ -124,6 +128,7 @@ The showcase is self-contained for rendering. Use a disposable checkout to avoid
 npm --prefix showcase ci
 npm --prefix showcase run stills
 npm --prefix showcase run preview
+npm --prefix showcase run preview:confidence
 ```
 
 The [layer exporter](showcase/export_layers.py) is optional. It reads `data/ares_scenes.zip`, `results/expert_results.json` and the hydrated LFS file `models/best.pt`. To verify layers, follow the [CPU setup](README.md#verify-the-locked-model) and run `.venv/Scripts/python.exe showcase/export_layers.py` before rendering. The checked-in layers and previews must stay unchanged unless the user approves a revision.
@@ -133,8 +138,8 @@ The [layer exporter](showcase/export_layers.py) is optional. It reads `data/ares
 | Phase | Work | Status or completion criterion |
 |---|---|---|
 | P1 — Visual prototype | Three Remotion stills, phone-size review and shared component refinements. | **Complete and approved.** Initial stills `7f216a5`, revisions `67acd7c`, shared fixes `8ce8a64`. |
-| P2 — Scanner | Revised sweep, headline, annotation hold and terrain composition. | **Complete, awaiting approval of the revised preview.** The original version from `30beb6a` is preserved. |
-| P3 — Confidence | Animate the confidence heatmap and highlight uncertainty and confident errors. | Labels, scale and selected examples match the exported values. |
+| P2 — Scanner | Revised sweep, headline, annotation hold and terrain composition. | **Approved at `c48c6ff`.** The original version from `30beb6a` is preserved. |
+| P3 — Confidence | Reveal the heatmap, expert error outline and two verified confidence markers. | **Complete, awaiting approval of the preview.** |
 | P4 — Comparison | Animate the expert/prediction divider and disagreement map. | Matched crops stay aligned and unlabelled areas are excluded. |
 | P5 — Investigation | Build annotated close-ups for the two failure directions. | Each crop has the correct class direction, annotation level and count scope. |
 | P6 — Production | Finish the intro, outro, transitions, captions, sound design, cover and full render. | The 60-second film plays clearly with sound on and off. |
@@ -165,7 +170,7 @@ Use NASA's AI4Mars Curiosity imagery and credit the data source. Describe ARES a
 
 ## 9. Deliverables and export settings
 
-The three stills and both versions of the scanner preview are under `previews/`. The cover and 60-second film under `output/` are planned for P6.
+The three stills, both scanner versions and confidence preview are under `previews/`. The cover and 60-second film under `output/` are planned for P6.
 
 ```text
 ARES/
@@ -180,7 +185,8 @@ ARES/
     │   ├── Confidence.png
     │   ├── Failure.png
     │   ├── ARES_P2_Scanner.mp4
-    │   └── ARES_P2_Scanner_v1.mp4
+    │   ├── ARES_P2_Scanner_v1.mp4
+    │   └── ARES_P3_Confidence.mp4
     └── output/
         ├── ARES_Showcase.mp4
         └── ARES_Cover.png
@@ -198,12 +204,13 @@ ARES/
 
 ## 10. Verification
 
-### Completed for P1 and P2
+### Completed for P1–P3
 
 - [x] Confirm the scene archive, expert results and locked checkpoint refer to the same model.
 - [x] Verify all 16 records, class order, label exclusions, confidence samples, failure counts and P2 terrain shares against the exported masks.
 - [x] Review the three 1080 × 1350 stills and sampled animation frames at phone size. Check the 32 px text minimum and aligned overlays.
 - [x] Verify the silent P2 MP4 with FFprobe and decode all 450 frames without errors. The clip is H.264, 1080 × 1350, 30 FPS and 15 seconds long.
+- [x] Check the P3 outline and both readings against the exported Scene 00 masks and confidence bytes. Inspect the reveal and labels at phone size. Confirm the re-rendered confidence still is byte-identical and decode all 330 frames of the silent 11-second H.264 preview at 1080 × 1350 and 30 FPS.
 
 ### Pending for the full film
 

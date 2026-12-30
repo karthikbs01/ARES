@@ -1,10 +1,10 @@
 # ARES handoff
 
-**P1 approved. P2 rendered and awaiting user approval. Stop before P3.** Repository maintenance and review do not authorize animation work.
+**P1 and P2 approved.** P2 approval applies to `c48c6ff`. The [P3 confidence preview](showcase/previews/ARES_P3_Confidence.mp4) awaits approval before P4.
 
 1. Read [AGENTS.md](AGENTS.md) and [plan.md](plan.md) for scope, rendering rules and decisions.
-2. Watch the [revised P2 scanner clip](showcase/previews/ARES_P2_Scanner.mp4). It is a silent 15-second preview awaiting approval. The first 11 seconds show the scan, headline transition and aligned push-in on the confirmed bedrock false alarm. The final four seconds show fixed predicted percentages and animated bars. The caption identifies zero large-rock pixels as the model prediction. The [previous clip](showcase/previews/ARES_P2_Scanner_v1.mp4) is preserved.
-3. Compare the [scanner](showcase/previews/Scanner.png), [confidence](showcase/previews/Confidence.png) and [failure](showcase/previews/Failure.png) stills. The latter two have no animation yet.
+2. Watch the [approved P2 scanner clip](showcase/previews/ARES_P2_Scanner.mp4). The first 11 seconds show the scan, headline transition and aligned push-in on the confirmed bedrock false alarm. The final four seconds show fixed predicted percentages and animated bars. The caption identifies zero large-rock pixels as the model prediction. The [previous clip](showcase/previews/ARES_P2_Scanner_v1.mp4) is preserved.
+3. Compare the [P3 confidence preview](showcase/previews/ARES_P3_Confidence.mp4) with the approved [confidence still](showcase/previews/Confidence.png). It reveals the heatmap, expert error outline and the two verified readings in sequence. The [scanner](showcase/previews/Scanner.png) and [failure](showcase/previews/Failure.png) stills remain available.
 4. For setup and verification, use the [README](README.md). For experimental history, read the [project log](docs/ARES_project_log.md). Its website roadmap is historical.
 
 ## From Colab to the scanner
@@ -14,13 +14,13 @@
 - **M2** — The user finished training manually on a Colab T4. The [working notebook](notebooks/ARES_02_UNet_Training.ipynb) preserves outputs. Epoch 14 of 15 was selected on validation at 85.38% mIoU. The [locked model](models/best.pt) passed [CPU reproduction](results/cpu_check.json). Never retrain, replace the weights or run all notebook cells.
 - **Expert results** — Read the `new` entries in [expert_results.json](results/expert_results.json). The same 322 expert images were previously seen. Min3 and min1 mIoU are 86.08% and 66.76%. Large-rock IoU is 57.5% and 12.3% respectively. Only five min3 images have labelled large rocks.
 - **M3** — The [16-scene export](data/ares_scenes.zip) powers the showcase. The [parked dashboard](archive/mission-control/) demonstrated simulated routing and passed 99 route cases. Keep it outside the film.
-- **Showcase** — The current direction is a 60-second LinkedIn film. Python exports layers. Remotion renders the visuals. Review the versioned previews directly without Colab, credentials, training or rendering. P3 would cover confidence once the user approves proceeding.
+- **Showcase** — The current direction is a 60-second LinkedIn film. Python exports layers. Remotion renders the visuals. Review the versioned previews directly without Colab, credentials, training or rendering. P4 is the expert comparison and awaits direction.
 
 ## Share a task
 
 Give the other agent the repository URL, branch and commit, the precise task, permitted files and stopping point. For a review, paste the following.
 
-> Read AGENTS.md, START_HERE.md and plan.md in karthikbs01/ARES. Review the P2 scanner preview against the approved P1 stills and verified evidence. Report findings only. P2 awaits approval. Do not modify files or start P3.
+> Read AGENTS.md, START_HERE.md and plan.md in karthikbs01/ARES. Review P3 against the approved confidence still and verified evidence. Report findings only. P3 awaits approval. Do not modify files or start P4.
 
 A GitHub connection needs access to this repository. A source-only viewer may see LFS pointers instead of model bytes. All preview images, the MP4, scene exports and evaluation reports are ordinary Git files. No raw training shards, live Drive sessions or credentials are required for review.
 
@@ -34,5 +34,6 @@ A GitHub connection needs access to this repository. A source-only viewer may se
 | `8ce8a64` | Shared fixes after P1 approval |
 | `30beb6a` | P2 preview and verified class shares |
 | `2b53134` | P1 and P2 progress record |
+| `c48c6ff` | Approved P2 scanner revision |
 
 The organization merge retains the local history and GitHub's original README commit. Use the repository as the shared handoff. Older transfer ZIPs contain pre-move paths.
