@@ -1,0 +1,96 @@
+"""Export original photographs, numeric masks and measurements for the P1 stills."""
+import hashlib
+import json
+from io import BytesIO
+from pathlib import Path
+from zipfile import ZipFile
+
+import numpy as np
+from PIL import Image
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+PUBLIC = HERE / "public"
+
+
+def require(ok, what):
+    if not ok:
+        raise ValueError(what)
+
+
+def mask(name, bits):
+    # Store the mask in alpha for CSS. All visual styling belongs to Remotion.
+    alpha = Image.fromarray(bits.astype(np.uint8) * 255)
+    layer = Image.new("LA", alpha.size, (255, 0))
+    layer.putalpha(alpha)
+    layer.save(PUBLIC / name)
+
+
+def rock_layers(sid, bits):
+    mask(f"{sid}-rock.png", bits)
+    padded = np.pad(bits, 1)
+    neighbours = (padded[2:, 1:-1] & padded[:-2, 1:-1] &
+                  padded[1:-1, 2:] & padded[1:-1, :-2])
+    mask(f"{sid}-edge.png", bits & ~neighbours)
+
+
+def export():
+    PUBLIC.mkdir(exist_ok=True)
+    (HERE / "src").mkdir(exist_ok=True)
+    results = json.loads((ROOT / "expert_results.json").read_text())
+    digest = hashlib.sha256((ROOT / "best.pt").read_bytes()).hexdigest()
+    data = {}
+    with ZipFile(ROOT / "ares_scenes.zip") as z:
+        meta = json.loads(z.read("scenes.json"))
+        require(meta["model_sha256"] == results["checkpoint_sha256"] == digest, "Model mismatch")
+        require(meta["classes"] == ["soil", "bedrock", "sand", "large_rock"], "Class order")
+        require(len(meta["scenes"]) == 16, "Expected 16 scenes")
+        for i, scene in enumerate(meta["scenes"]):
+            sid = f"scene_{i:02}"
+            require(scene["id"] == sid, "Scene order")
+            pred, conf, truth, rover, far = [
+                np.asarray(Image.open(BytesIO(z.read(f"{sid}/{key}.png"))))
+                for key in ("pred", "conf", "min1", "rover", "range")]
+            require(all(a.shape == (256, 256) for a in (pred, conf, truth, rover, far)), sid)
+            valid = (rover == 0) & (far == 0)
+            labelled = valid & (truth != 255)
+            false = labelled & (truth != 3) & (pred == 3)
+            missed = labelled & (truth == 3) & (pred != 3)
+            checks = dict(labelled=labelled.sum(), kinds=len(np.unique(truth[labelled])),
+                          sand=(truth == 2).sum(), false_rock=false.sum(), missed_rock=missed.sum())
+            require(all(scene[k] == v for k, v in checks.items()), f"{sid} count mismatch")
+            require(abs(scene["accuracy"] - (pred[labelled] == truth[labelled]).mean()) < 1e-10, sid)
+            if i not in (0, 1, 4):
+                continue
+            photo = z.read(f"{sid}/photo.png")
+            source = Image.open(BytesIO(photo))
+            require(source.mode == "L" and source.size == (512, 512), sid)
+            (PUBLIC / f"{sid}.png").write_bytes(photo)
+            info = data[sid] = dict(tag=scene["tag"], image=scene["image"], labelled=scene["labelled"])
+            if i == 1:
+                require(scene["tag"] == "false_alarm" and valid.all(), sid)
+                for k, name in enumerate(("soil", "bedrock", "sand")):
+                    mask(f"{sid}-{name}.png", pred == k)
+                rock_layers(sid, pred == 3)
+            elif i == 0:
+                wrong = false & (truth == 1)
+                require(scene["tag"] == "false_alarm" and wrong.sum() == 11948 and valid.all(), sid)
+                info.update(errors=int(wrong.sum()), above90=int((wrong & (conf >= 230)).sum()))
+                require(info["above90"] == 10858, sid)
+                (PUBLIC / f"{sid}-conf.png").write_bytes(z.read(f"{sid}/conf.png"))
+                # Two fixed samples for the confidence annotation, in (x, y) order.
+                info["samples"] = []
+                for x, y in [(96, 40), (125, 45)]:
+                    require(wrong[y, x], "Expected a labelled bedrock-to-rock error")
+                    info["samples"].append(dict(x=x, y=y, byte=int(conf[y, x])))
+            else:
+                wrong = missed & (pred == 1)
+                require(scene["tag"] == "missed_rock" and wrong.sum() == 2865, sid)
+                info["errors"] = int(wrong.sum())
+                rock_layers(sid, wrong)
+    (HERE / "src/layers.json").write_text(json.dumps(data, indent=2) + "\n", encoding="utf8")
+    print(json.dumps(data, indent=2))
+
+
+if __name__ == "__main__":
+    export()

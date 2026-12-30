@@ -1,0 +1,17 @@
+{
+  "name": "ares-showcase",
+  "private": true,
+  "scripts": {
+    "layers": "python -B export_layers.py",
+    "studio": "remotion studio src/index.jsx",
+    "stills": "remotion still src/index.jsx Scanner previews/Scanner.png && remotion still src/index.jsx Confidence previews/Confidence.png && remotion still src/index.jsx Failure previews/Failure.png"
+  },
+  "dependencies": {
+    "@fontsource-variable/space-grotesk": "6.0.1",
+    "@fontsource/ibm-plex-mono": "6.0.1",
+    "@remotion/cli": "4.0.552",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.552"
+  }
+}

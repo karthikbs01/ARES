@@ -1,0 +1,32 @@
+{
+  "scene_00": {
+    "tag": "false_alarm",
+    "image": "NLB_493998022EDR_F0491876NCAM00257M1.JPG",
+    "labelled": 52011,
+    "errors": 11948,
+    "above90": 10858,
+    "samples": [
+      {
+        "x": 96,
+        "y": 40,
+        "byte": 254
+      },
+      {
+        "x": 125,
+        "y": 45,
+        "byte": 131
+      }
+    ]
+  },
+  "scene_01": {
+    "tag": "false_alarm",
+    "image": "NLB_492664901EDR_F0490294NCAM00295M1.JPG",
+    "labelled": 33821
+  },
+  "scene_04": {
+    "tag": "missed_rock",
+    "image": "NLB_512555645EDR_F0532644NCAM00354M1.JPG",
+    "labelled": 30094,
+    "errors": 2865
+  }
+}

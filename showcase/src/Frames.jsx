@@ -1,0 +1,125 @@
+import React from 'react';
+import {AbsoluteFill, Img, staticFile} from 'remotion';
+import '@fontsource-variable/space-grotesk';
+import '@fontsource/ibm-plex-mono/latin-500.css';
+import layers from './layers.json';
+import './style.css';
+
+const palette = {soil:'#9cc297', bedrock:'#65a6d5', sand:'#f7df8c', rock:'#e03154'};
+const number = value => value.toLocaleString('en-US');
+
+const Wordmark = () => <svg width="165" height="36" viewBox="0 0 165 36" fill="currentColor" aria-label="ARES">
+  <path d="M0 35 20 1h8l18 34H35L24 12 11 35H0Zm17 0 5-8h7l4 8Z"/>
+  <path fillRule="evenodd" d="M48 1h25q11 0 11 11 0 8-8 11l10 12H74L61 18h11q3 0 3-5t-4-4H57v26h-9Z"/>
+  <path d="M90 1h32v8H90zm0 13h28v7H90zm0 13h32v8H90zM164 1v8h-24q-4 0-4 3t4 3h13q12 0 12 10 0 10-12 10h-26v-8h25q4 0 4-3t-4-3h-14q-11 0-11-10 0-10 11-10Z"/>
+</svg>;
+
+export const Frame = ({chapter, title, scene, children, caption, size = 100}) => {
+  const info = layers[scene];
+  return <AbsoluteFill className="film">
+    <header><Wordmark/><div className="rule"/><span>{chapter}</span></header>
+    <h1 style={{fontSize:size}}>{title}</h1>
+    <div className="picture">{children}</div>
+    <div className="caption">{caption}</div>
+    <footer><span>AI4Mars / Curiosity</span><span>Selected example {scene.slice(-2)} · {info.tag.replace('_',' ')}</span></footer>
+  </AbsoluteFill>;
+};
+
+const Photo = ({id}) => <Img className="photo" src={staticFile(id + '.png')}/>;
+
+const Mask = ({id, plane, paint, opacity = 1}) => {
+  const url = staticFile(id + '-' + plane + '.png');
+  return <>
+    <Img src={url} style={{position:'absolute', opacity:0}}/>
+    <AbsoluteFill style={{maskImage:'url("' + url + '")', maskSize:'100% 100%',
+      background:paint, opacity, imageRendering:'pixelated'}}/>
+  </>;
+};
+
+const Brackets = ({x,y,w,h}) => <svg style={{position:'absolute',left:x,top:y}} width={w} height={h}>
+  <path d={`M34 3H3V34 M${w-34} 3H${w-3}V34 M3 ${h-34}V${h-3}H34 M${w-34} ${h-3}H${w-3}V${h-34}`}
+    stroke="var(--accent)" strokeWidth="6" fill="none"/>
+</svg>;
+
+export const Scan = ({id, split}) => <div className="source" style={{top:-20}}>
+  <Photo id={id}/>
+  <AbsoluteFill style={{clipPath:`inset(0 0 0 ${split}%)`}}>
+    {Object.entries(palette).map(([plane,paint]) =>
+      <Mask key={plane} id={id} plane={plane} paint={paint} opacity={plane === 'rock' ? .74 : .58}/>)}
+    <Mask id={id} plane="edge" paint="white"/>
+  </AbsoluteFill>
+  <div className="scan" style={{left:split+'%'}}/>
+</div>;
+
+export const Scanner = () => <Frame chapter="Terrain scan" scene="scene_01"
+  title={<>Can AI tell bedrock<br/>from a <em>boulder?</em></>}
+  caption={<div className="key">{Object.entries(palette).map(([label, color]) =>
+    <div key={label}><i style={{background:color,border:label === 'rock' ? '3px solid white' : 'none'}}/>
+      {label === 'rock' ? 'Large rock' : label}</div>)}</div>}>
+  <Scan id="scene_01" split={44}/>
+  <div className="sides"><span>Rover photo</span><span>AI prediction</span></div>
+</Frame>;
+
+// Use the same sRGB ramp for the native confidence plane and the scale.
+const ramp = ['#071325','#0d233c','#173b59','#24638b','#abeafd'];
+const channels = [1,3,5].map(start =>
+  ramp.map(hex => parseInt(hex.slice(start,start+2),16)/255).join(' '));
+
+const ConfidenceScale = () => <div className="scale">
+  <div className="ramp" style={{background:'linear-gradient(90deg,' + ramp.join(',') + ')'}}/>
+  <div className="ticks"><span>0%</span><span>50%</span><span>100%</span></div>
+</div>;
+
+export const Heatmap = ({id}) => {
+  const zoom = 6;
+  const offsetX = -190;
+  return <>
+    <svg width="0" height="0" style={{position:'absolute'}}>
+      <filter id="blue" colorInterpolationFilters="sRGB">
+        <feComponentTransfer>
+          <feFuncR type="table" tableValues={channels[0]}/>
+          <feFuncG type="table" tableValues={channels[1]}/>
+          <feFuncB type="table" tableValues={channels[2]}/>
+        </feComponentTransfer>
+      </filter>
+    </svg>
+    <Img src={staticFile(id+'-conf.png')} style={{position:'absolute',left:offsetX,
+      width:256*zoom,filter:'url(#blue)',imageRendering:'pixelated'}}/>
+    <svg width="1080" height="670" style={{position:'absolute'}}>
+      {layers[id].samples.map(({x,y,byte},i) => {
+        const cx = offsetX+(x+.5)*zoom, cy = (y+.5)*zoom;
+        const anchor = i ? 872 : 204;
+        return <g key={x}>
+          <path d={`M${cx} ${cy}L${anchor} 420V450`} stroke="#091421" fill="none" strokeWidth="4"/>
+          <circle cx={cx} cy={cy} r="14" stroke="white" strokeWidth="9" fill="none"/>
+          <circle cx={cx} cy={cy} r="14" stroke="#091421" strokeWidth="5" fill="none"/>
+          <circle cx={cx} cy={cy} r="5" fill="#091421"/>
+          <rect x={anchor-115} y="450" width="230" height="92" fill="#091421"/>
+          <text x={anchor} y="516" fill="white" textAnchor="middle" fontSize="58" fontWeight="700">{(byte/255*100).toFixed(1)}%</text>
+        </g>;
+      })}
+    </svg>
+    <ConfidenceScale/>
+  </>;
+};
+
+export const Confidence = () => <Frame chapter="Model confidence" scene="scene_00" size={91}
+  title={<>Same mistake.<br/><em>Different confidence.</em></>}
+  caption={<p>ARES classified both pixels as large rock.<br/>The expert label was bedrock <small>(min1)</small>.</p>}>
+  <Heatmap id="scene_00"/>
+</Frame>;
+
+export const MissedRock = ({id}) => <div className="source" style={{top:-100}}>
+  <Photo id={id}/>
+  <Mask id={id} plane="rock" paint="repeating-linear-gradient(135deg, white 0 4px, #07132544 4px 14px)"/>
+  <Mask id={id} plane="edge" paint="white"/>
+</div>;
+
+export const Failure = () => <Frame chapter="Missed detection" scene="scene_04"
+  title={<>When a rock<br/>looks like <em>bedrock.</em></>}
+  caption={<div className="stat"><strong>{number(layers.scene_04.errors)}</strong>
+    <p>large-rock pixels classified as bedrock<br/><small>Full scene · Expert labels (min1)</small></p></div>}>
+  <MissedRock id="scene_04"/>
+  <Brackets x={302} y={121} w={451} h={170}/>
+  <div className="hatchLabel"><i/>Missed large rock</div>
+</Frame>;
