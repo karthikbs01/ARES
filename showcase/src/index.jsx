@@ -2,6 +2,7 @@ import React from 'react';
 import {Composition, Easing, interpolate, registerRoot, Still, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Scanner, Confidence, Failure} from './Frames';
 import {ScannerPreview} from './ScannerPreview';
+import {ComparisonPreview} from './ComparisonPreview';
 
 const ConfidencePreview = () => {
   const frame = useCurrentFrame();
@@ -21,6 +22,7 @@ const Root = () => <>
   <Still id="Failure" component={Failure} width={1080} height={1350}/>
   <Composition id="ScannerPreview" component={ScannerPreview} width={1080} height={1350} fps={30} durationInFrames={450}/>
   <Composition id="ConfidencePreview" component={ConfidencePreview} width={1080} height={1350} fps={30} durationInFrames={330}/>
+  <Composition id="ComparisonPreview" component={ComparisonPreview} width={1080} height={1350} fps={30} durationInFrames={300}/>
 </>;
 
 registerRoot(Root);

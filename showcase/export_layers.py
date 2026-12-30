@@ -1,4 +1,4 @@
-"""Export original photographs, numeric masks and measurements for P1 and P2."""
+"""Export original photographs, numeric masks and measurements for the showcase."""
 import hashlib
 import json
 from io import BytesIO
@@ -63,13 +63,34 @@ def export():
                           sand=(truth == 2).sum(), false_rock=false.sum(), missed_rock=missed.sum())
             require(all(scene[k] == v for k, v in checks.items()), f"{sid} count mismatch")
             require(abs(scene["accuracy"] - (pred[labelled] == truth[labelled]).mean()) < 1e-10, sid)
-            if i not in (0, 1, 4, 6):
+            if i not in (0, 1, 4, 6, 14):
                 continue
             photo = z.read(f"{sid}/photo.png")
             source = Image.open(BytesIO(photo))
             require(source.mode == "L" and source.size == (512, 512), sid)
             (PUBLIC / f"{sid}.png").write_bytes(photo)
             info = data[sid] = dict(tag=scene["tag"], image=scene["image"], labelled=scene["labelled"])
+            if i in (0, 14):
+                disagreement = labelled & (pred != truth)
+                expected = (52011, 14751) if i == 0 else (63920, 0)
+                require((labelled.sum(), disagreement.sum()) == expected, sid)
+                comparison = info["comparison"] = dict(disagreement=int(disagreement.sum()))
+                for side, values in (("expert", truth), ("prediction", pred)):
+                    comparison[side] = []
+                    for k, key in enumerate(("soil", "bedrock", "sand", "rock")):
+                        bits = labelled & (values == k)
+                        if bits.any():
+                            plane = f"compare-{side}-{key}"
+                            # Both sides in Scene 14 agree on every labelled pixel.
+                            if i == 14 and side == "prediction":
+                                plane = f"compare-expert-{key}"
+                            else:
+                                mask(f"{sid}-{plane}.png", bits)
+                            comparison[side].append(dict(plane=plane, key=key))
+                if disagreement.any():
+                    mask(f"{sid}-compare-disagreement.png", disagreement)
+            if i == 14:
+                continue
             if i == 6:
                 counts = np.bincount(pred[valid], minlength=4)
                 require(scene["tag"] == "missed_rock" and

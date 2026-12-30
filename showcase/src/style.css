@@ -72,3 +72,7 @@ small {font-size:32px;color:#c3c8cc}
 .ramp {height:18px;position:absolute;top:0;width:100%}
 .ticks {top:36px;left:32px;right:32px}
 .ticks span:nth-child(2) {position:absolute;left:50%;transform:translateX(-50%)}
+.compareCaption {display:grid;gap:12px}
+.compareKey {display:flex;gap:26px;align-items:center;font-size:32px;text-transform:capitalize}
+.compareKey span {display:flex;gap:10px;align-items:center}
+.compareKey i {width:25px;height:25px;display:block}

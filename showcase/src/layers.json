@@ -3,6 +3,33 @@
     "tag": "false_alarm",
     "image": "NLB_493998022EDR_F0491876NCAM00257M1.JPG",
     "labelled": 52011,
+    "comparison": {
+      "disagreement": 14751,
+      "expert": [
+        {
+          "plane": "compare-expert-bedrock",
+          "key": "bedrock"
+        },
+        {
+          "plane": "compare-expert-sand",
+          "key": "sand"
+        }
+      ],
+      "prediction": [
+        {
+          "plane": "compare-prediction-bedrock",
+          "key": "bedrock"
+        },
+        {
+          "plane": "compare-prediction-sand",
+          "key": "sand"
+        },
+        {
+          "plane": "compare-prediction-rock",
+          "key": "rock"
+        }
+      ]
+    },
     "errors": 11948,
     "above90": 10858,
     "samples": [
@@ -49,6 +76,26 @@
       "bedrock": 72.09039135514018,
       "sand": 4.422824182242991,
       "rock": 0.0
+    }
+  },
+  "scene_14": {
+    "tag": "sandy",
+    "image": "NLB_552676131EDR_F0642004NCAM00385M1.JPG",
+    "labelled": 63920,
+    "comparison": {
+      "disagreement": 0,
+      "expert": [
+        {
+          "plane": "compare-expert-sand",
+          "key": "sand"
+        }
+      ],
+      "prediction": [
+        {
+          "plane": "compare-expert-sand",
+          "key": "sand"
+        }
+      ]
     }
   }
 }

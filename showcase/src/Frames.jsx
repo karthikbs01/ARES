@@ -27,7 +27,7 @@ export const Frame = ({chapter, title, scene, children, caption, size = 100, tag
 
 export const Photo = ({id}) => <Img className="photo" src={staticFile(id + '.png')}/>;
 
-const Mask = ({id, plane, paint, opacity = 1, outline = 0}) => {
+export const Mask = ({id, plane, paint, opacity = 1, outline = 0}) => {
   const url = staticFile(id + '-' + plane + '.png');
   // Outline outside the mask so even a sample next to the boundary stays inside.
   const image = 'url("' + url + '")';
