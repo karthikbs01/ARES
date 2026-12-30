@@ -1,16 +1,16 @@
 # ARES — Cinematic ML showcase
 
-**Scope** — P1 Remotion stills only. P2 through P7 require design approval.
+**Status** — P1 approved. P2 complete and awaiting review of the [15-second scanner preview](showcase/previews/ARES_P2_Scanner.mp4). P3–P7 have not started.
 
 **Goal** — Create a 60-second LinkedIn video showing how a neural network interprets Mars rover photographs, where it is confident and where it makes mistakes. The viewer should understand the story with the sound muted.
 
-**First review** — Produce three static frames in P1, then stop for design approval before animating or rendering the full film.
+**Next decision** — Wait for approval of P2 before starting the confidence animation. The confidence and failure previews are still images.
 
 ## 1. Story and scope
 
 **Opening hook** — “Can AI tell bedrock from a boulder?” Use the dataset term “large rock” for the class throughout the analysis.
 
-1. **AI Vision Scanner** — Reveal soil, bedrock, sand and large rock over the original Curiosity photograph. Show how much of the visible, unmasked image the model assigns to each class.
+1. **AI Vision Scanner** — Reveal predictions over expert-labelled terrain in one Curiosity photograph. Use a second image to show predicted shares of all four classes across unmasked pixels.
 2. **Model Confidence Explorer** — Show the model's confidence for each predicted pixel. Highlight uncertain regions and an example where the model was confident but wrong.
 3. **Human vs AI** — Compare expert annotations, model predictions and an error map on the same image. Use an animated sliding divider to keep corresponding features aligned.
 4. **AI Failure Investigation Lab** — Examine both directions of the rock–bedrock confusion. Explain what the model called a rock and which real rock labels it missed.
@@ -22,9 +22,9 @@ Use the existing 16-scene export and locked M2 results. Keep the website, A* pla
 | Time | Sequence | Picture and motion | What the viewer learns |
 |---|---|---|---|
 | 00–05 s | Introduction | Open on a grayscale Curiosity photo. Ask “Can AI tell bedrock from a boulder?” Introduce ARES with restrained typography. | The challenge is distinguishing two visually similar classes. |
-| 05–17 s | AI Vision Scanner | Sweep a white edge across the photo. Reveal class masks, a white rock outline and the four class names. | The network assigns a class to each pixel. |
-| 17–20 s | Terrain composition | Briefly show computed class shares on one image. Keep bars compact. | Shares refer to image pixels. |
-| 20–31 s | Confidence Explorer | Use one dark-to-bright scale. Isolate a boundary and a bright region where the model disagrees with experts. | High confidence can accompany an error. |
+| 05–17 s | AI Vision Scanner | Sweep a white edge across `scene_01`, isolate predicted large rock, then return to the split view for the bedrock false-alarm callout. | ARES can mistake bedrock for a large rock. |
+| 17–20 s | Terrain composition | Switch to `scene_06`. Animate class shares with compact bars and counters. | Shares refer to unmasked image pixels. |
+| 20–31 s | Confidence Explorer | Blend a dark-to-bright heatmap over the grayscale photo. Outline the error and compare two verified samples. | High confidence can accompany an error. |
 | 31–41 s | Human vs AI | Slide between expert and predicted layers. Hatch disagreements in white. Include one agreement example. | Only labelled pixels count. |
 | 41–53 s | Failure investigation | Show matched crops for a false alarm and a missed rock. Name the expert and predicted classes. | The confusion goes both ways. |
 | 53–60 s | Results | Hold a readable end card with ARES, ResNet-18 U-Net, paired mIoU and large-rock IoU. Emphasize **large-rock min1 IoU 12.3%**. | Overall performance can hide a weak class. |
@@ -38,12 +38,12 @@ Use a photo-led scientific film style. Keep the original Curiosity photograph gr
 | Element | Treatment |
 |---|---|
 | Background and type | Near-black `#090B0F` with warm white and cool gray |
-| Orange `#FF7846` | Text and corner brackets only |
-| Soil / bedrock / sand / large rock | Muted sage / steel blue / pale yellow / crimson. Always outline large rock in white. |
-| Disagreement | White diagonal hatching only on the labelled error shown. Name its scope. Keep unlabelled pixels out of the hatch. |
-| Confidence | One continuous dark navy to bright ice-blue ramp with labelled endpoints. Higher model confidence is brighter. No traffic-light colours or terrain key in this view. |
+| Orange `#FF7846` | Text accents. The revised stills omit corner brackets. |
+| Soil / bedrock / sand / large rock | Copper `#C98553` / steel blue `#65A6D5` / pale yellow `#F7DF8C` / crimson `#E03154`. Outline predicted large rock in white on the scanner. |
+| Disagreement | Reserve white diagonal hatching for the planned P4 comparison. Exclude unlabelled pixels. The P1 failure crops use faint fills and thin outlines so the rock stays visible. |
+| Confidence | Blend a single dark-navy to ice-blue scale over the grayscale photo at 58% opacity. Higher confidence is brighter. Use a 4 px white outline outside the error region. |
 
-- Keep labels legible on a phone and outside important terrain features. Use shapes and captions alongside colour.
+- Use at least **32 px** for all text at 1080 × 1350, including footers, scale labels and captions. Review at phone size. Use shapes and captions alongside colour.
 - After approval use slow camera moves, matched crops, animated type and transitions between aligned layers. Preserve the story on mute. Add subtle original ambience and synchronized scan effects only during production.
 
 ## 4. Scene selection
@@ -54,13 +54,37 @@ All 16 records were checked against the exported masks, including the labelled p
 
 | Export ID | Original tag | Film role and verified min1 evidence |
 |---|---|---|
-| `scene_01` | `false_alarm` | Opening reveal with all four predicted classes. Of 11,830 false rock pixels, 11,797 were labelled bedrock. |
+| `scene_01` | `false_alarm` | The legend names all four classes. The 33,821 labelled pixels contain only bedrock and large-rock predictions. Of 11,830 false rock pixels, 11,797 were labelled bedrock. |
 | `scene_06` | `missed_rock` | Brief composition example. Contains 1,105 missed rock pixels, of which 114 were predicted as bedrock. |
 | `scene_14` | `sandy` | Agreement example. All 63,920 labelled pixels matched. This does not establish performance outside the labelled region. |
 | `scene_00` | `false_alarm` | Confidence and false alarm. Of 52,011 labelled pixels, 11,948 were bedrock called large rock. Of those, 10,858 had at least 90% exported confidence. |
 | `scene_04` | `missed_rock` | Missed rock. Of 30,094 labelled pixels, 2,865 were large rock called bedrock. |
 
-All counts refer to full scenes at 256 × 256. The 90% descriptive cutoff uses stored confidence ≥ 230 of 255. It does not change predictions. Verify any highlighted region against the labelled pixels and distinguish crop counts from full-scene counts.
+Counts in the table refer to full scenes at 256 × 256. The 90% descriptive cutoff uses stored confidence ≥ 230 of 255. It does not change predictions. Distinguish crop counts from full-scene counts.
+
+### P1 stills and shared fixes
+
+- [Scanner](showcase/previews/Scanner.png) — Both navigation masks in `scene_01` are empty. Apply them and restrict the overlay to min1 coverage to keep the sky and unlabelled distance grayscale. The right-edge notch came from an unlabelled final column. Crop that column from the photo and overlays together. The caption reads “AI · labelled area”. The sweep shows all labelled predictions. At the 44% split, every visible red prediction is expert-labelled bedrock. Only then show “False alarm: experts say bedrock” at (178, 83).
+- [Confidence](showcase/previews/Confidence.png) — In `scene_00`, the marked pixels (96, 40) and (125, 45) are inside the same bedrock-to-large-rock error mask. Their stored confidence values are 254/255 (99.6%) and 131/255 (51.4%). Both have the min1 label bedrock. Crop the top two mask rows from all aligned layers and offset both markers equally to remove the stray top line.
+- [Failure](showcase/previews/Failure.png) — Both panels use the same 112 × 112 crop starting at (69, 14) in `scene_04`. “Expert: large rock” uses a faint red fill and “ARES: bedrock” uses faint blue. Both use 21% opacity and 2 px outlines. The central rock accounts for 782 highlighted pixels. The caption reports **2,865** across the full scene.
+
+### P2 scanner preview
+
+The silent clip covers seconds 05–20 of the planned film. Its own clock starts at zero.
+
+| Preview time | Completed sequence |
+|---|---|
+| 00–12 s | White sweep, class reveal, rock isolation, return to the approved split and verified false-alarm annotation on `scene_01`. |
+| 12–15 s | Predicted terrain mix for `scene_06`, calculated across 54,784 pixels after applying the rover and range masks. |
+
+| Predicted class | Pixels | Displayed share |
+|---|---:|---:|
+| Soil | 12,867 | 23.5% |
+| Bedrock | 39,494 | 72.1% |
+| Sand | 2,423 | 4.4% |
+| Large rock | 0 | 0.0% |
+
+The zero is the model's prediction. Experts labelled 1,105 large-rock pixels in this scene. The composition uses all valid image pixels, while the expert comparison uses only the 45,290 labelled pixels.
 
 ## 5. Inputs and calculations
 
@@ -87,17 +111,27 @@ Calculate at the native 256 × 256 prediction resolution before resizing for dis
 
 Python only exports verified data layers and JSON statistics from the existing ZIP. Remotion handles layout, image compositing, typography, charts, camera movement, stills and later animation, audio and video rendering. Use FFprobe for final technical checks. Keep the project and dependencies local to `showcase/`.
 
-1. Install the official `remotion-dev/skills` for Codex. Keep Node dependencies pinned in the local lockfile.
+1. All 14 official `remotion-dev/skills` were installed locally for Codex. Node dependencies are pinned in the local lockfile.
 2. Export the grayscale photographs, aligned data planes and source-linked counts with Python, NumPy and Pillow. Check the model hash and class order. Keep statistical calculations out of the visual components.
 3. Build reusable React components for the frame, labels, photo, class masks, confidence and disagreement. Use them in P1 and the later film. Render the three P1 PNGs with Remotion at 1080 × 1350.
-4. If setup blocks Remotion, report the blocker and wait for approval before switching to Python rendering. Do not start animation, sound or video in P1.
+4. If setup blocks Remotion, report the blocker and wait for approval before switching to Python rendering. Both completed phases used Remotion.
+
+To reproduce the previews from the project root, use the following PowerShell commands. The data export needs the original archive, checkpoint, expert results, NumPy and Pillow.
+
+```powershell
+Set-Location showcase
+npm ci
+npm run layers
+npm run stills
+npm run preview
+```
 
 ## 7. Production phases and approval
 
-| Phase | Work | Completion criterion |
+| Phase | Work | Status or completion criterion |
 |---|---|---|
-| P1 — Visual prototype | Create three polished Remotion stills for the AI scanner, confidence explorer and failure investigation. | Review all three at phone size. **Stop for the user's design approval before P2.** |
-| P2 — Scanner | Animate the sweep, class reveal, isolation and terrain composition. | The reveal stays registered with the photograph and counters finish at calculated values. |
+| P1 — Visual prototype | Three Remotion stills, phone-size review and shared component refinements. | **Complete and approved.** Initial stills `7f216a5`, revisions `67acd7c`, shared fixes `8ce8a64`. |
+| P2 — Scanner | Animated sweep, class reveal, isolation, callout and terrain composition. | **Complete, awaiting approval.** Preview and source committed in `30beb6a`. |
 | P3 — Confidence | Animate the confidence heatmap and highlight uncertainty and confident errors. | Labels, scale and selected examples match the exported values. |
 | P4 — Comparison | Animate the expert/prediction divider and disagreement map. | Matched crops stay aligned and unlabelled areas are excluded. |
 | P5 — Investigation | Build annotated close-ups for the two failure directions. | Each crop has the correct class direction, annotation level and count scope. |
@@ -129,7 +163,7 @@ Use NASA's AI4Mars Curiosity imagery and credit the data source. Describe ARES a
 
 ## 9. Deliverables and export settings
 
-Only the three preview PNGs are due in P1. The cover and film are future outputs.
+All four files under `previews/` are complete. The cover and 60-second film under `output/` are planned for P6.
 
 ```text
 AI4Mars/
@@ -142,7 +176,8 @@ AI4Mars/
     ├── previews/
     │   ├── Scanner.png
     │   ├── Confidence.png
-    │   └── Failure.png
+    │   ├── Failure.png
+    │   └── ARES_P2_Scanner.mp4
     └── output/
         ├── ARES_Showcase.mp4
         └── ARES_Cover.png
@@ -158,10 +193,18 @@ AI4Mars/
 | Cover | PNG at the same portrait dimensions |
 | Accessibility | Captions and a complete visual story for muted playback |
 
-## 10. Final verification checklist
+## 10. Verification
+
+### Completed for P1 and P2
 
 - [x] Confirm the scene archive, expert results and locked checkpoint refer to the same model.
-- [ ] Recompute displayed shares, confidence values and failure counts from the original exported masks. Verify the class order and label exclusions.
+- [x] Verify all 16 records, class order, label exclusions, confidence samples, failure counts and P2 terrain shares against the exported masks.
+- [x] Review the three 1080 × 1350 stills and sampled animation frames at phone size. Check the 32 px text minimum and aligned overlays.
+- [x] Verify the silent P2 MP4 with FFprobe and decode all 450 frames without errors. The clip is H.264, 1080 × 1350, 30 FPS and 15 seconds long.
+
+### Pending for the full film
+
+- [ ] Recheck any new measurements and visual overlays introduced in P3–P6.
 - [ ] Check expert results against the full M2 report, including the paired scores, prior exposure and five-image caveat.
 - [ ] Check that captions, legends, numbers and credits are legible on a phone and that transitions preserve image alignment.
 - [ ] Review all seven sequences for timing, readability, audio synchronization and muted playback.
