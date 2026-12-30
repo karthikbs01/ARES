@@ -7,7 +7,9 @@
     "preview": "remotion render src/index.jsx ScannerPreview previews/ARES_P2_Scanner.mp4 --codec=h264 --crf=16 --pixel-format=yuv420p --concurrency=3 --is-production=false",
     "preview:confidence": "remotion render src/index.jsx ConfidencePreview previews/ARES_P3_Confidence.mp4 --codec=h264 --crf=16 --pixel-format=yuv420p --concurrency=3 --muted --is-production=false",
     "preview:comparison": "remotion render src/index.jsx ComparisonPreview previews/ARES_P4_Comparison.mp4 --codec=h264 --crf=16 --pixel-format=yuv420p --concurrency=3 --muted --is-production=false",
-    "stills": "remotion still src/index.jsx Scanner previews/Scanner.png && remotion still src/index.jsx Confidence previews/Confidence.png && remotion still src/index.jsx Failure previews/Failure.png"
+    "stills": "remotion still src/index.jsx Scanner previews/Scanner.png && remotion still src/index.jsx Confidence previews/Confidence.png && remotion still src/index.jsx Failure previews/Failure.png",
+    "render:showcase": "remotion render src/index.jsx Showcase output/ARES_Showcase.mp4 --codec=h264 --crf=16 --pixel-format=yuv420p --audio-codec=aac --audio-bitrate=256k --concurrency=3 --is-production=false",
+    "render:cover": "remotion still src/index.jsx Cover output/ARES_Cover.png"
   },
   "dependencies": {
     "@fontsource-variable/space-grotesk": "6.0.1",

@@ -4,7 +4,7 @@
 
 Read [START_HERE.md](START_HERE.md) and [plan.md](plan.md). The plan is the current film specification. [README.md](README.md) contains setup and reproduction commands. [The experiment log](docs/ARES_project_log.md) preserves history, including parked ideas. Follow the user's latest explicit scope and approval decisions.
 
-**P1–P3 approved. P4 awaits review. P5–P7 remain pending.** A request to organize, test, review or publish the repository does not approve a clip. Wait for explicit direction before advancing phases, revising approved frames, adding sound or rendering the full film. Record approval and the reviewed commit in the plan when the user supplies it.
+**P1–P4 approved. P5–P7 complete. Final film and cover await user review.** Wait for explicit direction before revising the film or publishing. Record approval and the reviewed commit in the plan when the user supplies it.
 
 ## Repository map and data flow
 
@@ -22,6 +22,8 @@ Read [START_HERE.md](START_HERE.md) and [plan.md](plan.md). The plan is the curr
 | `showcase/src/Frames.jsx`, `style.css` | Shared scientific layers, composition layout and type |
 | `showcase/src/index.jsx`, `ScannerPreview.jsx`, `ComparisonPreview.jsx` | Registers three stills and the P2–P4 compositions. Contains their timing |
 | `showcase/previews/` | Three review PNGs, both P2 scanner versions, P3 confidence and P4 comparison |
+| `showcase/src/Showcase.jsx`, `showcase/public/audio/` | Final edit, transition timing and supplied WAV sources |
+| `showcase/output/` | 60-second review film and portrait cover |
 | `archive/` | Earlier notebooks, figures and the parked Mission Control simulation. No active web development |
 
 ## Scientific rules
@@ -52,6 +54,8 @@ npm --prefix showcase run stills
 npm --prefix showcase run preview
 npm --prefix showcase run preview:confidence
 npm --prefix showcase run preview:comparison
+npm --prefix showcase run render:showcase
+npm --prefix showcase run render:cover
 ffprobe -v error -show_entries stream=codec_name,width,height,avg_frame_rate,nb_frames,duration -of json showcase/previews/ARES_P2_Scanner.mp4
 ```
 
@@ -71,6 +75,7 @@ uv pip install --python .venv/Scripts/python.exe -r ml/requirements-cpu.txt
 - The route check covers 65,536 grid cells and 99 endpoint pairs with absolute cost tolerance 1e-8. Run only when relevant to archived code or shared data.
 - For P1/P2 verify three 1080 × 1350 PNGs and a silent 450-frame, 30 FPS, 15-second H.264 preview. The scanner occupies 330 frames and the composition occupies 120. Compare regenerated layers, fixed percentages and renders against reviewed versions. Check phone readability, 32 px minimum text, outlines and sample positions. Preserve the current visuals during maintenance.
 - For the scanner, keep unlabelled sky grayscale and show the bedrock callout only at the verified split. The confidence points and paired failure crops are specified in the plan. Keep the end-card requirement of 12.3% large-rock min1 IoU.
+- Verify the full cut at 1080 × 1350, 30 fps, 1,800 frames and 60 seconds. Check the stereo mix, muted readability, paired results, dataset credit and 1080 × 1350 PNG cover. Use the supplied WAVs and retain the four cue windows documented in the plan.
 
 ## GitHub collaboration
 

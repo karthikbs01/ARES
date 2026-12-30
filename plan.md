@@ -1,10 +1,10 @@
 # ARES — Cinematic ML showcase
 
-**Status** — P1 approved. P2 was approved at `c48c6ff` and P3 at `75a816f`. The [P4 comparison preview](showcase/previews/ARES_P4_Comparison.mp4) awaits approval. P5–P7 remain pending.
+**Status** — P1–P4 approved. P2 was approved at `c48c6ff`, P3 at `75a816f` and P4 at `c582ed3`. The combined P5–P7 production cycle is complete. The [60-second film](showcase/output/ARES_Showcase.mp4) and [cover](showcase/output/ARES_Cover.png) await final review.
 
 **Goal** — Create a 60-second LinkedIn video showing how a neural network interprets Mars rover photographs, where it is confident and where it makes mistakes. The viewer should understand the story with the sound muted.
 
-**Next decision** — Review the P4 expert-versus-model preview before starting P5.
+**Next decision** — Review the film and cover before publishing.
 
 For repository navigation see [START_HERE.md](START_HERE.md). Read [AGENTS.md](AGENTS.md) before editing. The [project log](docs/ARES_project_log.md) preserves the earlier experiments and routing simulation.
 
@@ -101,6 +101,23 @@ The silent [10-second clip](showcase/previews/ARES_P4_Comparison.mp4) covers sec
 | 00–06.5 s | `scene_00` false alarm | 14,751 of 52,011 labelled pixels disagree across all classes. White diagonal hatching marks the visible disagreements. |
 | 06.5–10 s | `scene_14` sandy terrain | Both sides label all 63,920 valid labelled pixels as sand. |
 
+### Final film and sound
+
+The introduction uses the grayscale Scene 01 photo and the opening question as the cover. Short fades connect chapters at the storyboard boundaries. The standalone approved P2–P4 previews remain available.
+
+The 41–47 s false-alarm comparison uses a matching 112 × 112 crop of Scene 00 starting at (56, 8). It isolates 6,161 bedrock pixels predicted as large rock within the crop. Its caption counts 11,948 across the full scene. From 47–53 s, the Scene 04 comparison uses the approved missed-rock crops and the full-scene count of 2,865. Both captions identify min1.
+
+From 53–60 s, the results card pairs min3 and min1 mean IoU and large-rock IoU. It identifies the model and checkpoint epoch, notes prior exposure to all 322 evaluation images, and discloses that only five min3 images contain labelled large rock. The footer credits NASA AI4Mars and Curiosity Navcam and identifies ARES as an independent student project.
+
+Remotion mixes the user-supplied 60-second WAV soundtrack with four trimmed cues from the supplied WAV effects reel. The film uses on-screen captions and labels for muted viewing. Cue timings below are in frames at 30 FPS. Source windows are start-inclusive and end-exclusive.
+
+| Cue | Film frame | Source frames |
+|---|---:|---|
+| Scanner sweep | 169 | 0–64 |
+| False-alarm callout | 372 | 90–128 |
+| First confidence marker | 705 | 192–208 |
+| Results transition | 1581 | 270–355 |
+
 ## 5. Inputs and calculations
 
 | Input | Use |
@@ -139,6 +156,8 @@ npm --prefix showcase run stills
 npm --prefix showcase run preview
 npm --prefix showcase run preview:confidence
 npm --prefix showcase run preview:comparison
+npm --prefix showcase run render:showcase
+npm --prefix showcase run render:cover
 ```
 
 The [layer exporter](showcase/export_layers.py) is optional. It reads `data/ares_scenes.zip`, `results/expert_results.json` and the hydrated LFS file `models/best.pt`. To verify layers, follow the [CPU setup](README.md#verify-the-locked-model) and run `.venv/Scripts/python.exe showcase/export_layers.py` before rendering. The checked-in layers and previews must stay unchanged unless the user approves a revision.
@@ -150,10 +169,10 @@ The [layer exporter](showcase/export_layers.py) is optional. It reads `data/ares
 | P1 — Visual prototype | Three Remotion stills, phone-size review and shared component refinements. | **Complete and approved.** Initial stills `7f216a5`, revisions `67acd7c`, shared fixes `8ce8a64`. |
 | P2 — Scanner | Revised sweep, headline, annotation hold and terrain composition. | **Approved at `c48c6ff`.** The original version from `30beb6a` is preserved. |
 | P3 — Confidence | Reveal the heatmap, expert error outline and two verified confidence markers. | **Approved at `75a816f`.** |
-| P4 — Comparison | Animate the expert/prediction divider, show the min1 disagreement mask and contrast with sand agreement. | **Complete, awaiting approval of the preview.** |
-| P5 — Investigation | Build annotated close-ups for the two failure directions. | Each crop has the correct class direction, annotation level and count scope. |
-| P6 — Production | Finish the intro, outro, transitions, captions, sound design, cover and full render. | The 60-second film plays clearly with sound on and off. |
-| P7 — Verification | Check metrics, masks, typography, timing, playback and output specification. | Record what passed and any unresolved limitations before delivery. |
+| P4 — Comparison | Animate the expert/prediction divider, show the min1 disagreement mask and contrast with sand agreement. | **Approved at `c582ed3`.** |
+| P5 — Investigation | Build annotated close-ups for the two failure directions. | Complete. Both examples identify min1, class direction and full-scene count scope. |
+| P6 — Production | Finish the intro, results, transitions, captions, soundtrack, cues, cover and full render. | Complete. Film and cover await final review. |
+| P7 — Verification | Check metrics, masks, typography, timing, playback and output specification. | Complete. Final checks are listed below. |
 
 ## 8. Scientific integrity
 
@@ -180,7 +199,7 @@ Use NASA's AI4Mars Curiosity imagery and credit the data source. Describe ARES a
 
 ## 9. Deliverables and export settings
 
-The three stills, both scanner versions, confidence preview and comparison preview are under `previews/`. The cover and 60-second film under `output/` are planned for P6.
+The three stills and P2–P4 previews are under `previews/`. The final review film and cover are under `output/`.
 
 ```text
 ARES/
@@ -224,11 +243,12 @@ ARES/
 - [x] Check the P3 outline and both readings against the exported Scene 00 masks and confidence bytes. Inspect the reveal and labels at phone size. Confirm the re-rendered confidence still is byte-identical and decode all 330 frames of the silent 11-second H.264 preview at 1080 × 1350 and 30 FPS.
 - [x] Verify the P4 masks and full-scene counts against the original min1 labels and predictions. Review sampled frames at phone size and decode all 300 frames of the silent 10-second H.264 preview at 1080 × 1350 and 30 FPS.
 
-### Pending for the full film
+### Final production checks
 
-- [ ] Recheck any new measurements and visual overlays introduced in P3–P6.
-- [ ] Check expert results against the full M2 report, including the paired scores, prior exposure and five-image caveat.
-- [ ] Check that captions, legends, numbers and credits are legible on a phone and that transitions preserve image alignment.
-- [ ] Review all seven sequences for timing, readability, audio synchronization and muted playback.
-- [ ] Verify the final video with FFprobe and inspect the cover at feed size.
-- [ ] Confirm the render leaves the model, source data, notebook, old experiments and existing site untouched.
+- [x] Compare both P5 crops, class directions and counts against the min1 and prediction masks. Validate the paired end-card figures, prior exposure and five-image caveat against the saved M2 results.
+- [x] Inspect sampled frames from every chapter and the cover at 360 px wide. Check layout, contrast, crop alignment and legibility without audio. Compare P2–P4 with approved renders away from transition frames.
+- [x] Decode all 1,800 frames. Video is 60.000 seconds at 1080 × 1350 and 30 FPS. AAC stereo uses 48 kHz. The MP4 duration includes 11 ms of AAC padding.
+- [x] Compare the four cue windows against the supplied audio. The final mix measured −20.8 LUFS integrated and −7.0 dBTP.
+- [x] Confirm the locked checkpoint hash and retain the existing previews, data, results, notebook and archive.
+
+Final review includes listening to the mix on the target device. The production checks used decoded audio, cue alignment and loudness measurements.

@@ -2,9 +2,9 @@
 
 **Can AI tell bedrock from a boulder?** ARES uses a ResNet-18 U-Net to classify pixels in Curiosity rover photographs as soil, bedrock, sand or large rock. Its most instructive errors are the places where it confidently confuses bedrock and large rock.
 
-**[Watch or download the 15-second scanner preview](showcase/previews/ARES_P2_Scanner.mp4)** · [Start here](START_HERE.md) · [Film plan](plan.md) · [Collaboration rules](AGENTS.md)
+**[Watch or download the 60-second film](showcase/output/ARES_Showcase.mp4)** · [Cover](showcase/output/ARES_Cover.png) · [Start here](START_HERE.md) · [Film plan](plan.md) · [Collaboration rules](AGENTS.md)
 
-P1–P3 are approved. P2 approval applies to `c48c6ff` and P3 approval to `75a816f`. The silent P4 comparison covers seconds 31–41 and **awaits approval**. P5–P7 remain pending. [P4 comparison preview](showcase/previews/ARES_P4_Comparison.mp4) · [P3 confidence preview](showcase/previews/ARES_P3_Confidence.mp4)
+P1–P4 are approved. Combined production and verification for P5–P7 are complete. The film and cover **await final user review**. The approved sequence references remain available. [P2 scanner](showcase/previews/ARES_P2_Scanner.mp4) · [P3 confidence](showcase/previews/ARES_P3_Confidence.mp4) · [P4 comparison](showcase/previews/ARES_P4_Comparison.mp4)
 
 | Terrain scanner | Confidence | Missed rock |
 |---|---|---|
@@ -29,7 +29,7 @@ Both levels cover the same 322 images with different annotation coverage. **Expe
 
 | Folder | Contents |
 |---|---|
-| [showcase/](showcase/) | Self-contained Remotion project, source, derived layers, stills and scanner preview |
+| [showcase/](showcase/) | Remotion source, derived layers, supplied WAVs, approved previews, final film and cover |
 | [notebooks/](notebooks/) | Recorded Colab workflow with outputs. Do not use Run all. |
 | [ml/](ml/) | Inference-only model definitions, checkpoint verifier and CPU/Colab requirements |
 | [data/](data/) | M1 split and audit ZIP plus the 16-scene export |
@@ -38,7 +38,7 @@ Both levels cover the same 322 images with different annotation coverage. **Expe
 | [docs/](docs/) | [Experiment log and historical roadmap](docs/ARES_project_log.md) |
 | [archive/](archive/) | Full historical notebooks, figures and parked Mission Control simulation |
 
-## Render the existing previews
+## Render the previews, film and cover
 
 The checked-in assets are sufficient for rendering. Reviewers can open the previews directly. For a fresh local checkout, use Git, Node.js 24 and npm. Git LFS is only needed to retrieve real checkpoint bytes. Commands below use PowerShell. Skip the clone and directory change if already in the repository.
 
@@ -56,6 +56,13 @@ npm --prefix showcase run stills
 npm --prefix showcase run preview
 npm --prefix showcase run preview:confidence
 npm --prefix showcase run preview:comparison
+```
+
+The final renders write to `showcase/output/`. The film uses the supplied soundtrack and four trimmed effects from the WAVs in `showcase/public/audio/`. The supplied MP3 duplicates are local copies and are excluded from Git.
+
+```powershell
+npm --prefix showcase run render:showcase
+npm --prefix showcase run render:cover
 ```
 
 ## Verify the locked model

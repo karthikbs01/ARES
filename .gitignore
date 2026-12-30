@@ -50,5 +50,9 @@ data/cache/
 archive/mission-control/site/data/
 showcase/out/
 showcase/dist/
-showcase/output/
+showcase/output/*
+!showcase/output/ARES_Showcase.mp4
+!showcase/output/ARES_Cover.png
+showcase/public/audio/ARES_Soundtrack.mp3
+showcase/public/audio/ARES_Sound_Effects.mp3
 backups/

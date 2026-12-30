@@ -120,6 +120,8 @@ def export():
                 require(scene["tag"] == "false_alarm" and wrong.sum() == 11948 and valid.all(), sid)
                 mask(f"{sid}-mistake.png", wrong)
                 info.update(errors=int(wrong.sum()), above90=int((wrong & (conf >= 230)).sum()))
+                info["crop"] = dict(x=56, y=8, width=112, height=112)
+                require(wrong[8:120, 56:168].sum() == 6161, "Unexpected false-alarm crop")
                 require(info["above90"] == 10858, sid)
                 (PUBLIC / f"{sid}-conf.png").write_bytes(z.read(f"{sid}/conf.png"))
                 # Two fixed samples for the confidence annotation, in (x, y) order.

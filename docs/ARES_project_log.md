@@ -1,6 +1,6 @@
 # ARES: project log and roadmap
 
-The experiment record below dates from 28 December 2026. The [showcase plan](../plan.md) tracks current decisions. P1 is approved. P2 awaits review. The routing demo is archived.
+The experiment record below dates from 28 December 2026. The [showcase plan](../plan.md) tracks current decisions. P1–P4 are approved, and the 60-second film and cover await final review. The routing demo is archived.
 
 ARES labels Curiosity rover photos as **soil, bedrock, sand or large rock** (NASA's AI4Mars data, `hassanjbara/AI4MARS`), then simulates a route across the predicted terrain. It is a student project, not flight software.
 
@@ -10,7 +10,7 @@ ARES labels Curiosity rover photos as **soil, bedrock, sand or large rock** (NAS
 | M1: data integrity, masks, leakage audit | Critical | Done |
 | M2: reproducible retraining and evaluation | Critical | Epoch 14 reproduced on a fresh CPU environment |
 | M3: hazard simulation and Mission Control | High | Complete and archived |
-| M4: documentation, deployment, showcase | High | Repository organized. P2 rendered and awaiting approval. |
+| M4: documentation, deployment, showcase | High | Repository organized. Final film and cover rendered and awaiting final review. |
 
 ---
 
@@ -212,7 +212,7 @@ Unfinished website and deployment ideas are parked. Follow [plan.md](../plan.md)
 - [x] README: what ARES does, method, split, masks, results, images, how to run, limitations.
 - [x] GitHub repository.
 - [ ] Deploy the dashboard.
-- [x] Scanner preview. The full 60-second showcase is pending.
+- [x] Scanner preview, full 60-second showcase and cover.
 - [ ] LinkedIn post, ideally after the dashboard is live.
 
 ## 2.4 Rules to keep

@@ -8,7 +8,7 @@ import './style.css';
 export const palette = {soil:'#C98553', bedrock:'#65a6d5', sand:'#f7df8c', rock:'#e03154'};
 const number = value => value.toLocaleString('en-US');
 
-const Wordmark = () => <svg width="165" height="36" viewBox="0 0 165 36" fill="currentColor" aria-label="ARES">
+export const Wordmark = () => <svg width="165" height="36" viewBox="0 0 165 36" fill="currentColor" aria-label="ARES">
   <path d="M0 35 20 1h8l18 34H35L24 12 11 35H0Zm17 0 5-8h7l4 8Z"/>
   <path fillRule="evenodd" d="M48 1h25q11 0 11 11 0 8-8 11l10 12H74L61 18h11q3 0 3-5t-4-4H57v26h-9Z"/>
   <path d="M90 1h32v8H90zm0 13h28v7H90zm0 13h32v8H90zM164 1v8h-24q-4 0-4 3t4 3h13q12 0 12 10 0 10-12 10h-26v-8h25q4 0 4-3t-4-3h-14q-11 0-11-10 0-10 11-10Z"/>
@@ -152,15 +152,15 @@ export const Confidence = ({blend, outline, samples, takeaway=0}) => <Frame chap
   <Heatmap id="scene_00" blend={blend} outline={outline} samples={samples}/>
 </Frame>;
 
-export const MissedRock = ({id, label, color, fill}) => {
+export const MissedRock = ({id, label, color, fill, plane='focus'}) => {
   const {x,y,width,height} = layers[id].crop;
   const scale = 536/width;
   return <div className="comparison">
     <div className="crop" style={{height:height*scale}}>
       <div className="source" style={{left:-x*scale,top:-y*scale,width:256*scale,height:256*scale}}>
         <Photo id={id}/>
-        <Mask id={id} plane="focus" paint={fill} opacity={.21}/>
-        <Mask id={id} plane="focus" paint={color} outline={2}/>
+        <Mask id={id} plane={plane} paint={fill} opacity={.21}/>
+        <Mask id={id} plane={plane} paint={color} outline={2}/>
       </div>
     </div>
     <div className="comparisonLabel">{label}</div>
