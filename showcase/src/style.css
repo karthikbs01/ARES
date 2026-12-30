@@ -33,6 +33,14 @@ h1 {
 .source {position:absolute;width:1080px;height:1080px;left:0}
 .photo {width:100%;height:100%;filter:brightness(1.88) contrast(1.05)}
 .scan {position:absolute;top:0;bottom:0;width:4px;background:white;box-shadow:0 0 18px 3px #fff9}
+.sweep {position:absolute;inset-block:0;width:115px;background:linear-gradient(90deg,#e0f4ff80,transparent)}
+.mixPhoto {position:absolute;inset:0 auto 0 0;width:665px}
+.shares {position:absolute;left:704px;right:54px;top:40px;bottom:40px;display:flex;flex-direction:column;justify-content:space-around}
+.shareText {display:flex;justify-content:space-between;align-items:center;font-size:34px;letter-spacing:-.03em}
+.shareText span:first-child::first-letter {text-transform:uppercase}
+.shareText span:last-child {font:500 34px 'IBM Plex Mono',monospace}
+.track {height:12px;background:#292e35;margin-top:14px}
+.track div {height:100%}
 .callout {
   position:absolute;left:518px;top:70px;width:470px;height:127px;
   background:#090b0ff2;color:white;text-align:center;

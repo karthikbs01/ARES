@@ -38,5 +38,17 @@
       "width": 112,
       "height": 112
     }
+  },
+  "scene_06": {
+    "tag": "missed_rock",
+    "image": "NLB_577089970EDR_F0691858NCAM00286M1.JPG",
+    "labelled": 45290,
+    "valid": 54784,
+    "shares": {
+      "soil": 23.48678446261682,
+      "bedrock": 72.09039135514018,
+      "sand": 4.422824182242991,
+      "rock": 0.0
+    }
   }
 }

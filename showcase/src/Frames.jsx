@@ -5,7 +5,7 @@ import '@fontsource/ibm-plex-mono/latin-500.css';
 import layers from './layers.json';
 import './style.css';
 
-const palette = {soil:'#C98553', bedrock:'#65a6d5', sand:'#f7df8c', rock:'#e03154'};
+export const palette = {soil:'#C98553', bedrock:'#65a6d5', sand:'#f7df8c', rock:'#e03154'};
 const number = value => value.toLocaleString('en-US');
 
 const Wordmark = () => <svg width="165" height="36" viewBox="0 0 165 36" fill="currentColor" aria-label="ARES">
@@ -14,18 +14,18 @@ const Wordmark = () => <svg width="165" height="36" viewBox="0 0 165 36" fill="c
   <path d="M90 1h32v8H90zm0 13h28v7H90zm0 13h32v8H90zM164 1v8h-24q-4 0-4 3t4 3h13q12 0 12 10 0 10-12 10h-26v-8h25q4 0 4-3t-4-3h-14q-11 0-11-10 0-10 11-10Z"/>
 </svg>;
 
-export const Frame = ({chapter, title, scene, children, caption, size = 100}) => {
+export const Frame = ({chapter, title, scene, children, caption, size = 100, tagOpacity = 1}) => {
   const info = layers[scene];
   return <AbsoluteFill className="film">
     <header><Wordmark/><div className="rule"/><span>{chapter}</span></header>
     <h1 style={{fontSize:size}}>{title}</h1>
     <div className="picture">{children}</div>
     <div className="caption">{caption}</div>
-    <footer><span>AI4Mars / Curiosity</span><span>Selected example {scene.slice(-2)} · {info.tag.replace('_',' ')}</span></footer>
+    <footer><span>AI4Mars / Curiosity</span><span>Selected example {scene.slice(-2)}<span style={{opacity:tagOpacity}}> · {info.tag.replace('_',' ')}</span></span></footer>
   </AbsoluteFill>;
 };
 
-const Photo = ({id}) => <Img className="photo" src={staticFile(id + '.png')}/>;
+export const Photo = ({id}) => <Img className="photo" src={staticFile(id + '.png')}/>;
 
 const Mask = ({id, plane, paint, opacity = 1, outline = 0}) => {
   const url = staticFile(id + '-' + plane + '.png');
@@ -43,32 +43,48 @@ const Mask = ({id, plane, paint, opacity = 1, outline = 0}) => {
   </>;
 };
 
+export const Terrain = ({id, focus = 0}) => <>
+  {Object.entries(palette).map(([plane, paint]) =>
+    layers[id].shares?.[plane] === 0 ? null :
+    <Mask key={plane} id={id} plane={plane} paint={paint}
+      opacity={plane === 'rock' ? .74 : .58 * (1-focus)}/>)}
+  {layers[id].shares?.rock !== 0 && <Mask id={id} plane="edge" paint="white"/>}
+</>;
+
 // Crop the unlabelled final column without filling any gaps in the expert mask.
 const scanWidth = 1080 * 256 / 255;
-export const Scan = ({id, split}) => <div className="source" style={{top:-20,width:scanWidth,height:scanWidth}}>
+export const Scan = ({id, split, focus, note, glow}) => <div className="source" style={{top:-20,width:scanWidth,height:scanWidth}}>
   <Photo id={id}/>
   <AbsoluteFill style={{clipPath:`inset(0 0 0 ${split}%)`}}>
-    {Object.entries(palette).map(([plane,paint]) =>
-      <Mask key={plane} id={id} plane={plane} paint={paint} opacity={plane === 'rock' ? .74 : .58}/>)}
-    <Mask id={id} plane="edge" paint="white"/>
+    <Terrain id={id} focus={focus}/>
   </AbsoluteFill>
+  {glow > 0 && <div className="sweep" style={{left:split+'%',opacity:glow}}/>}
   <div className="scan" style={{left:split+'%'}}/>
-  <svg width="1080" height="665" style={{position:'absolute',left:0,top:0}}>
+  <svg width="1080" height="665" style={{position:'absolute',left:0,top:0,opacity:Math.min(1,note*4)}}>
     <g transform={`translate(${(layers[id].callout.x+.5)*scanWidth/256} ${(layers[id].callout.y+.5)*scanWidth/256})`}>
-      <path d="M0 0V-158" stroke="white" strokeWidth="4"/>
+      <path d={`M0 0V${-158*Math.min(1,note*1.45)}`} stroke="white" strokeWidth="4"/>
       <circle r="12" stroke="#10151b" strokeWidth="4" fill="white"/>
     </g>
   </svg>
-  <div className="callout"><em>False alarm:</em> experts say bedrock</div>
+  <div className="callout" style={{opacity:Math.max(0,2*note-1),transform:`translateY(${(1-note)*24}px)`}}>
+    <em>False alarm:</em> experts say bedrock
+  </div>
 </div>;
 
-export const Scanner = () => <Frame chapter="Terrain scan" scene="scene_01"
+export const Scanner = ({split=44, focus=0, note=1, glow=0, zoom=1, intro=1}) => <Frame chapter="Terrain scan" scene="scene_01" tagOpacity={note}
   title={<>Can AI tell bedrock<br/>from a <em>boulder?</em></>}
-  caption={<div className="key">{Object.entries(palette).map(([label, color]) =>
-    <div key={label}><i style={{background:color,border:label === 'rock' ? '3px solid white' : 'none'}}/>
+  caption={<div className="key">{Object.entries(palette).map(([label, color],i) =>
+    <div key={label} style={{opacity:Math.min(1,Math.max(0,2*intro-i/3)) * (label==='rock' ? 1 : 1-.65*focus),
+      transform:`translateY(${Math.max(0,1+i/3-2*intro)*22}px)`}}>
+      <i style={{background:color,border:label === 'rock' ? '3px solid white' : 'none'}}/>
       {label === 'rock' ? 'Large rock' : label}</div>)}</div>}>
-  <Scan id="scene_01" split={44}/>
-  <div className="sides"><span>Rover photo</span><span>AI · labelled area</span></div>
+  <AbsoluteFill style={{transform:`scale(${zoom})`}}>
+    <Scan id="scene_01" split={split} focus={focus} note={note} glow={glow}/>
+  </AbsoluteFill>
+  <div className="sides">
+    <span style={{opacity:Math.min(1,Math.max(0,(split-30)/12))}}>Rover photo</span>
+    <span style={{opacity:Math.min(1,Math.max(0,(70-split)/10))}}>AI · labelled area</span>
+  </div>
 </Frame>;
 
 // Use the same sRGB ramp for the native confidence plane and the scale.

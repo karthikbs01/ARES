@@ -1,4 +1,4 @@
-"""Export original photographs, numeric masks and measurements for the P1 stills."""
+"""Export original photographs, numeric masks and measurements for P1 and P2."""
 import hashlib
 import json
 from io import BytesIO
@@ -60,21 +60,36 @@ def export():
                           sand=(truth == 2).sum(), false_rock=false.sum(), missed_rock=missed.sum())
             require(all(scene[k] == v for k, v in checks.items()), f"{sid} count mismatch")
             require(abs(scene["accuracy"] - (pred[labelled] == truth[labelled]).mean()) < 1e-10, sid)
-            if i not in (0, 1, 4):
+            if i not in (0, 1, 4, 6):
                 continue
             photo = z.read(f"{sid}/photo.png")
             source = Image.open(BytesIO(photo))
             require(source.mode == "L" and source.size == (512, 512), sid)
             (PUBLIC / f"{sid}.png").write_bytes(photo)
             info = data[sid] = dict(tag=scene["tag"], image=scene["image"], labelled=scene["labelled"])
-            if i == 1:
+            if i == 6:
+                counts = np.bincount(pred[valid], minlength=4)
+                require(scene["tag"] == "missed_rock" and
+                        counts.tolist() == [12867, 39494, 2423, 0], "Unexpected composition")
+                info["valid"] = int(valid.sum())
+                info["shares"] = {}
+                for k, key in enumerate(("soil", "bedrock", "sand", "rock")):
+                    info["shares"][key] = float(counts[k] * 100 / valid.sum())
+                    if counts[k]:
+                        mask(f"{sid}-{key}.png", valid & (pred == k))
+                require(np.isclose(sum(info["shares"].values()), 100), sid)
+            elif i == 1:
                 # The two navigation masks are empty here. Min1 coverage excludes the sky.
                 require(scene["tag"] == "false_alarm" and not labelled[:46].any(), sid)
                 for k, name in enumerate(("soil", "bedrock", "sand")):
                     mask(f"{sid}-{name}.png", labelled & (pred == k))
                 confirmed = false & (truth == 1)
                 require(confirmed.sum() == 11797 and confirmed[72:94, 167:190].all(), sid)
-                rock_layers(sid, confirmed)
+                # During the full sweep show every labelled prediction. The callout
+                # appears only at the 44% split, where all visible red is confirmed.
+                rock = labelled & (pred == 3)
+                require(np.array_equal(rock[:, 112:], confirmed[:, 112:]), sid)
+                rock_layers(sid, rock)
                 info["callout"] = dict(x=178, y=83)
             elif i == 0:
                 wrong = false & (truth == 1)
