@@ -23,7 +23,7 @@ Training used 256 × 256 inputs, an ImageNet-initialized encoder, a new decoder,
 | min3 | 86.08% | 98.02% | 57.5% | 5 |
 | min1 | 66.76% | 91.98% | 12.3% | 52 |
 
-Both levels cover the same 322 images with different annotation coverage. **Expert images were seen in earlier experiments.** These results are descriptive. Only five min3 images include large-rock labels. Confidence measures the maximum softmax score and can be high even on wrong predictions. The [full evaluation](results/expert_results.json) includes the earlier rock model, an always-soil baseline, class support and confusion matrices.
+Both levels cover the same 322 images. Min3 requires all three experts to label a pixel and agree. Min1 requires at least one expert label, with agreement among all available labels. **Expert images were seen in earlier experiments.** These results are descriptive. Only five min3 images include large-rock labels. Confidence measures the maximum softmax score and can be high even on wrong predictions. [AI4Mars paper, section 5](https://openaccess.thecvf.com/content/CVPR2021W/AI4Space/papers/Swan_AI4MARS_A_Dataset_for_Terrain-Aware_Autonomous_Driving_on_Mars_CVPRW_2021_paper.pdf#page=6) · [Full evaluation](results/expert_results.json)
 
 ## Find the work
 
@@ -58,7 +58,7 @@ npm --prefix showcase run preview:confidence
 npm --prefix showcase run preview:comparison
 ```
 
-The final renders write to `showcase/output/`. The film uses the supplied soundtrack and four trimmed effects from the WAVs in `showcase/public/audio/`. The supplied MP3 duplicates are local copies and are excluded from Git.
+The final renders write to `showcase/output/`. The film uses the supplied soundtrack and four trimmed effects from the WAVs in `showcase/public/audio/`. The supplied MP3 duplicates are local copies and are excluded from Git. The film command requires FFmpeg with the `setts` bitstream filter to trim AAC padding without re-encoding.
 
 ```powershell
 npm --prefix showcase run render:showcase

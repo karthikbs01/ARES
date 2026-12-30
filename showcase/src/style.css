@@ -77,12 +77,14 @@ small {font-size:32px;color:#c3c8cc}
 .compareKey span {display:flex;gap:10px;align-items:center}
 .compareKey i {width:25px;height:25px;display:block}
 .resultModel {position:absolute;left:80px;top:275px;color:#c3c8cc;font-size:42px}
-.resultsScores {position:absolute;top:422px;left:80px;width:920px;border-collapse:collapse;text-align:left}
-.resultsScores th,.resultsScores td {border-bottom:2px solid #484b50;padding:23px 0}
+.resultsScores {position:absolute;top:388px;left:80px;width:920px;border-collapse:collapse;text-align:left}
+.resultsScores th,.resultsScores td {border-bottom:2px solid #484b50;padding:19px 0}
 .resultsScores thead th {font:500 34px 'IBM Plex Mono',monospace;color:#c4c9cf}
+.resultsScores thead small {display:block;font:500 32px 'Space Grotesk Variable',sans-serif;margin-top:7px}
 .resultsScores th:not(:first-child),.resultsScores td {text-align:right}
 .resultsScores tbody th {font-size:40px;font-weight:600}
 .resultsScores td {font-size:66px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
 .resultsScores .accent {color:var(--accent)}
-.resultNotes {position:absolute;left:80px;right:80px;top:835px}
-.resultNotes p {font-size:38px;line-height:1.35;margin-bottom:26px}
+.resultNotes {position:absolute;left:80px;right:80px;top:829px}
+.resultNotes p {font-size:36px;line-height:1.35;margin-bottom:22px}
+.resultsCard footer {top:1194px;gap:45px;padding-top:28px}

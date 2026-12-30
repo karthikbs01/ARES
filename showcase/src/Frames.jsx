@@ -152,27 +152,27 @@ export const Confidence = ({blend, outline, samples, takeaway=0}) => <Frame chap
   <Heatmap id="scene_00" blend={blend} outline={outline} samples={samples}/>
 </Frame>;
 
-export const MissedRock = ({id, label, color, fill, plane='focus'}) => {
+export const MissedRock = ({id, label, color, fill, plane='focus', mark=1}) => {
   const {x,y,width,height} = layers[id].crop;
   const scale = 536/width;
   return <div className="comparison">
     <div className="crop" style={{height:height*scale}}>
       <div className="source" style={{left:-x*scale,top:-y*scale,width:256*scale,height:256*scale}}>
         <Photo id={id}/>
-        <Mask id={id} plane={plane} paint={fill} opacity={.21}/>
-        <Mask id={id} plane={plane} paint={color} outline={2}/>
+        <Mask id={id} plane={plane} paint={fill} opacity={.21*mark}/>
+        <Mask id={id} plane={plane} paint={color} outline={2} opacity={mark}/>
       </div>
     </div>
-    <div className="comparisonLabel">{label}</div>
+    <div className="comparisonLabel"><span style={{opacity:mark}}>{label}</span></div>
   </div>;
 };
 
-export const Failure = () => <Frame chapter="Missed detection" scene="scene_04"
+export const Failure = ({expert=1, model=1, count=1}) => <Frame chapter="Missed detection" scene="scene_04"
   title={<>When a rock<br/>looks like <em>bedrock.</em></>}
-  caption={<div className="stat"><strong>{number(layers.scene_04.errors)}</strong>
+  caption={<div className="stat" style={{opacity:count}}><strong>{number(layers.scene_04.errors)}</strong>
     <p>large-rock pixels classified as bedrock<br/><small>Full scene · Expert labels (min1)</small></p></div>}>
   <div className="pair">
-    <MissedRock id="scene_04" color="white" fill={palette.rock} label="Expert: large rock"/>
-    <MissedRock id="scene_04" color="#a5dcff" fill={palette.bedrock} label="ARES: bedrock"/>
+    <MissedRock id="scene_04" color="white" fill={palette.rock} label="Expert: large rock" mark={expert}/>
+    <MissedRock id="scene_04" color="#a5dcff" fill={palette.bedrock} label="ARES: bedrock" mark={model}/>
   </div>
 </Frame>;

@@ -103,13 +103,13 @@ The silent [10-second clip](showcase/previews/ARES_P4_Comparison.mp4) covers sec
 
 ### Final film and sound
 
-The introduction uses the grayscale Scene 01 photo and the opening question as the cover. Short fades connect chapters at the storyboard boundaries. The standalone approved P2–P4 previews remain available.
+The introduction uses the grayscale Scene 01 photo. The two lines of the opening question rise into view in sequence, followed by the caption. A 5% push-in and a 22 px pan move toward the foreground. The cover uses the settled opening frame. Short fades connect chapters at the storyboard boundaries. The standalone approved P2–P4 previews remain available.
 
-The 41–47 s false-alarm comparison uses a matching 112 × 112 crop of Scene 00 starting at (56, 8). It isolates 6,161 bedrock pixels predicted as large rock within the crop. Its caption counts 11,948 across the full scene. From 47–53 s, the Scene 04 comparison uses the approved missed-rock crops and the full-scene count of 2,865. Both captions identify min1.
+The 41–47 s false-alarm comparison uses a matching 112 × 112 crop of Scene 00 starting at (56, 8). It isolates 6,161 bedrock pixels predicted as large rock within the crop. Its caption counts 11,948 across the full scene. From 47–53 s, the Scene 04 comparison uses the approved missed-rock crops and the full-scene count of 2,865. Both shots start with the aligned grayscale crops, then reveal the expert annotation, model annotation and full-scene count in that order. Both captions identify min1.
 
-From 53–60 s, the results card pairs min3 and min1 mean IoU and large-rock IoU. It identifies the model and checkpoint epoch, notes prior exposure to all 322 evaluation images, and discloses that only five min3 images contain labelled large rock. The footer credits NASA AI4Mars and Curiosity Navcam and identifies ARES as an independent student project.
+From 53–60 s, the results card pairs min3 and min1 mean IoU and large-rock IoU. Min3 requires three expert labels per pixel, and min1 requires at least one. Both retain a pixel only where all available labels agree. The card identifies the model and epoch, notes prior exposure to the 322 images and discloses that only five min3 images contain labelled large rock. The spaced footer credits NASA AI4Mars and Curiosity and identifies ARES as an independent student project. [AI4Mars paper, section 5](https://openaccess.thecvf.com/content/CVPR2021W/AI4Space/papers/Swan_AI4MARS_A_Dataset_for_Terrain-Aware_Autonomous_Driving_on_Mars_CVPRW_2021_paper.pdf#page=6)
 
-Remotion mixes the user-supplied 60-second WAV soundtrack with four trimmed cues from the supplied WAV effects reel. The film uses on-screen captions and labels for muted viewing. Cue timings below are in frames at 30 FPS. Source windows are start-inclusive and end-exclusive.
+Remotion mixes the user-supplied 60-second WAV soundtrack with four trimmed cues from the supplied WAV effects reel. The polish raises the soundtrack level and adjusts each cue while retaining their timing. The film uses on-screen captions and labels for muted viewing. Cue timings below are in frames at 30 FPS. Source windows are start-inclusive and end-exclusive.
 
 | Cue | Film frame | Source frames |
 |---|---:|---|
@@ -141,7 +141,7 @@ Calculate at the native 256 × 256 prediction resolution before resizing for dis
 
 ## 6. Rendering pipeline
 
-Python only exports verified data layers and JSON statistics from the existing ZIP. Remotion handles layout, image compositing, typography, charts, camera movement, stills and later animation, audio and video rendering. Use FFprobe for final technical checks. Keep the project and dependencies local to `showcase/`.
+Python only exports verified data layers and JSON statistics from the existing ZIP. Remotion handles layout, image compositing, typography, charts, camera movement, stills, animation, audio and video rendering. The full render command uses FFmpeg to trim AAC packet padding and prepare fast-start MP4 playback without re-encoding. Use FFprobe for final technical checks. Keep the project and dependencies local to `showcase/`.
 
 1. All 14 official Remotion skills were installed on the original workstation. The repository tracks the skill lockfile and Node dependency lockfile. Skill installation is optional for rendering.
 2. Export the grayscale photographs, aligned data planes and source-linked counts with Python, NumPy and Pillow. Check the model hash and class order. Keep statistical calculations out of the visual components.
@@ -247,8 +247,8 @@ ARES/
 
 - [x] Compare both P5 crops, class directions and counts against the min1 and prediction masks. Validate the paired end-card figures, prior exposure and five-image caveat against the saved M2 results.
 - [x] Inspect sampled frames from every chapter and the cover at 360 px wide. Check layout, contrast, crop alignment and legibility without audio. Compare P2–P4 with approved renders away from transition frames.
-- [x] Decode all 1,800 frames. Video is 60.000 seconds at 1080 × 1350 and 30 FPS. AAC stereo uses 48 kHz. The MP4 duration includes 11 ms of AAC padding.
-- [x] Compare the four cue windows against the supplied audio. The final mix measured −20.8 LUFS integrated and −7.0 dBTP.
+- [x] Decode all 1,800 frames. The MP4 and both streams are 60.000 seconds. Video is 1080 × 1350 at 30 FPS. AAC stereo uses 48 kHz.
+- [x] Compare the four cue windows against the supplied audio. The polished mix measured −17.7 LUFS integrated and −4.0 dBTP, with no clipping.
 - [x] Confirm the locked checkpoint hash and retain the existing previews, data, results, notebook and archive.
 
 Final review includes listening to the mix on the target device. The production checks used decoded audio, cue alignment and loudness measurements.
